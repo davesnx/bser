@@ -1,0 +1,31 @@
+(version 10.2.7)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (dune
+   ocaml
+   logs
+   ptime
+   fmt
+   domain-name
+   gmap
+   ipaddr
+   lru
+   duration
+   metrics
+   ohex
+   base64)))
+
+(source
+ (fetch
+  (url
+   https://github.com/mirage/ocaml-dns/releases/download/v10.2.7/dns-10.2.7.tbz)
+  (checksum
+   sha512=0e2614f07b713f25e0fd4418bf7f69f431eee57093cbc1cebb245422a2e9d75538ee338b68e1e4c71d8b5ffcf0e7e2630b3838fe9ec5d0b54952229b8c54df7e)))

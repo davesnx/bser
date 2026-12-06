@@ -1,0 +1,19 @@
+(version 2.1.0)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml dune duration domain-name ipaddr fmt logs)))
+
+(source
+ (fetch
+  (url
+   https://github.com/robur-coop/happy-eyeballs/releases/download/v2.1.0/happy-eyeballs-2.1.0.tbz)
+  (checksum
+   sha512=ccac3e7d21aefa33f95b564eef4885190da11ff4c0b9d80cf47ca9ee7661b42d6ffb2cdf34290e1d77ead937a3ec2f581379118c36d3beffa08f783caf20f8eb)))

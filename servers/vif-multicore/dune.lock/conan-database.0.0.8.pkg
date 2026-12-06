@@ -1,0 +1,26 @@
+(version 0.0.8)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs})
+     (run
+      dune
+      install
+      -p
+      %{pkg-self:name}
+      --create-install-files
+      %{pkg-self:name}))))))
+
+(depends
+ (all_platforms
+  (dune conan)))
+
+(source
+ (fetch
+  (url
+   https://github.com/mirage/conan/releases/download/v0.0.8/conan-0.0.8.tbz)
+  (checksum
+   sha512=3658ab6cfc673fab0bb03915289d552b8147f7a93c084f6e63c4b64573dd11927c9f107547fade87a7415f320d1cf4c2adc8bea6a71d59c6f2b7326f84cd5710)))

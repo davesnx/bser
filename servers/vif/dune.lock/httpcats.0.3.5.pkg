@@ -1,0 +1,29 @@
+(version 0.3.5)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml
+   dune
+   miou
+   h2
+   h1
+   ca-certs
+   bstr
+   x509
+   tls-miou-unix
+   dns-client-miou-unix
+   happy-eyeballs-miou-unix)))
+
+(source
+ (fetch
+  (url
+   https://github.com/robur-coop/httpcats/releases/download/v0.3.5/httpcats-0.3.5.tbz)
+  (checksum
+   sha512=19cb8c07f257f69a032ded2da8c24d58469c69ee64acfe0b9d7bd1b49fa3e3c22c9e625b1dc3693479f86bbee4736365bde8881997895d41b779341ce819d41e)))

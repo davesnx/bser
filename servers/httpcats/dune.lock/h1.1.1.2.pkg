@@ -1,0 +1,19 @@
+(version 1.1.2)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml dune base64 bstr angstrom faraday httpun-types)))
+
+(source
+ (fetch
+  (url
+   https://github.com/robur-coop/ocaml-h1/releases/download/v1.1.2/h1-1.1.2.tbz)
+  (checksum
+   sha512=041632468dd6a295d181b4b232d4a3c465cf589edb5d5717439e10f899c56fe95f9d312cf5b5954cb8806d7bbf8a736880167c7a34468fcc783c534fe3915ca5)))
