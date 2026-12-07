@@ -3,12 +3,12 @@
 (name bench_ache_lwt_flambda)
 
 (pin
- (url "git+https://github.com/davesnx/ache.git#5565b2ee2f62ef188d30b4177eb3728db42bf151")
+ (url "git+https://github.com/davesnx/ache.git#24c8dfade01a203383fff55ba89c61246695ab9c")
  (package
   (name ache)))
 
 (pin
- (url "git+https://github.com/davesnx/ache.git#5565b2ee2f62ef188d30b4177eb3728db42bf151")
+ (url "git+https://github.com/davesnx/ache.git#24c8dfade01a203383fff55ba89c61246695ab9c")
  (package
   (name ache-lwt)))
 

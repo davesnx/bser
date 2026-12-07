@@ -1,0 +1,15 @@
+(version 0.10.3)
+
+(build
+ (all_platforms ((action (run dune build -p %{pkg-self:name} -j %{jobs})))))
+
+(depends
+ (all_platforms
+  (ocaml dune dune-configurator)))
+
+(source
+ (fetch
+  (url
+   https://github.com/robur-coop/miou/releases/download/v0.10.3/miou-0.10.3.tbz)
+  (checksum
+   sha512=1ee15badcdbdeac46d0529458aad17ab75742d7dccbc018dafd5d154a31b191623da5ebc9f32b6f67d8d9bfccde5c98264c35b0e601bc0e5be5a701e48bca28a)))

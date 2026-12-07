@@ -1,6 +1,6 @@
 {
   "environment": {
-    "timestamp": "2026-11-17T19-08-21Z",
+    "timestamp": "2026-12-07T14-33-03Z",
     "tool": "wrk",
     "config": {
       "duration": 30,
@@ -9,26 +9,26 @@
       "threads": 4,
       "port": 8080,
       "path": "/",
-      "server_cpu": 0,
+      "server_cpu": 200,
       "server_cpus": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
       ],
       "load_cpus": [
-        8,
-        9,
-        10,
-        11
+        208,
+        209,
+        210,
+        211
       ]
     },
     "cpu_count": 512,
-    "uname": "Linux spawnbox-febox-uk-davidsancho 7.2.9+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 7.2.9-1~bpo13+1 (2026-10-13) x86_64"
+    "uname": "Linux spawnbox-febox-uk-davidsancho 6.12.118+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20) x86_64"
   },
   "dependencies": {
     "runtimes": [
@@ -107,25 +107,25 @@
       {
         "name": "ache",
         "versions": [
-          "dev@5565b2e"
+          "dev@24c8dfa"
         ]
       },
       {
         "name": "ache-eio",
         "versions": [
-          "dev@5565b2e"
+          "dev@24c8dfa"
         ]
       },
       {
         "name": "ache-lwt",
         "versions": [
-          "dev@5565b2e"
+          "dev@24c8dfa"
         ]
       },
       {
         "name": "ache-miou",
         "versions": [
-          "dev@5565b2e"
+          "dev@24c8dfa"
         ]
       },
       {
@@ -169,7 +169,7 @@
       {
         "name": "h1",
         "versions": [
-          "1.1.0"
+          "1.1.2"
         ]
       },
       {
@@ -187,7 +187,7 @@
       {
         "name": "httpcats",
         "versions": [
-          "0.3.1"
+          "0.3.5"
         ]
       },
       {
@@ -217,8 +217,7 @@
       {
         "name": "miou",
         "versions": [
-          "0.10.2",
-          "0.8.0"
+          "0.10.3"
         ]
       },
       {
@@ -276,1169 +275,1295 @@
       "name": "elysia-bun",
       "runtime": "Bun + Elysia (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 127844.49,
-        "total_requests": 3848079,
+        "requests_per_sec": 154562.76,
+        "total_requests": 4652218,
         "latency_ms": {
-          "avg": 0.50036,
-          "max": 9.43,
-          "p50": 0.463,
-          "p90": 0.616,
-          "p99": 0.85
+          "avg": 0.41607,
+          "max": 17.14,
+          "p50": 0.4,
+          "p90": 0.47100000000000003,
+          "p99": 0.611
         },
-        "throughput_bytes_per_sec": 16494100.48,
+        "throughput_bytes_per_sec": 19933429.76,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   500.36us  123.02us   9.43ms   91.22%\n    Req/Sec    32.17k     4.17k   50.43k    57.49%\n  Latency Distribution\n     50%  463.00us\n     75%  569.00us\n     90%  616.00us\n     99%    0.85ms\n  3848079 requests in 30.10s, 473.41MB read\nRequests/sec: 127844.49\nTransfer/sec:     15.73MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   416.07us  153.58us  17.14ms   98.35%\n    Req/Sec    38.90k     2.08k   47.85k    91.26%\n  Latency Distribution\n     50%  400.00us\n     75%  432.00us\n     90%  471.00us\n     99%  611.00us\n  4652218 requests in 30.10s, 572.33MB read\nRequests/sec: 154562.76\nTransfer/sec:     19.01MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 55033856,
-        "avg_rss_bytes": 54224795.74825175,
-        "cpu_seconds": 30.03,
-        "cpu_percent": 99.73734582758075
+        "peak_rss_bytes": 55300096,
+        "avg_rss_bytes": 54513159.01369863,
+        "cpu_seconds": 30.169999999999998,
+        "cpu_percent": 100.21713593756338
       }
     },
     {
       "name": "bun-fetch-native",
       "runtime": "Bun.serve fetch (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 134887.65,
-        "total_requests": 4060084,
+        "requests_per_sec": 144894.28,
+        "total_requests": 4361200,
         "latency_ms": {
-          "avg": 0.47314999999999996,
-          "max": 7.8,
-          "p50": 0.45,
-          "p90": 0.5730000000000001,
-          "p99": 0.774
+          "avg": 0.48182,
+          "max": 35.98,
+          "p50": 0.428,
+          "p90": 0.501,
+          "p99": 0.611
         },
-        "throughput_bytes_per_sec": 15508439.04,
+        "throughput_bytes_per_sec": 16661872.64,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   473.15us   97.18us   7.80ms   89.04%\n    Req/Sec    33.93k     3.11k   42.26k    78.05%\n  Latency Distribution\n     50%  450.00us\n     75%  487.00us\n     90%  573.00us\n     99%  774.00us\n  4060084 requests in 30.10s, 445.28MB read\nRequests/sec: 134887.65\nTransfer/sec:     14.79MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   481.82us    0.88ms  35.98ms   99.62%\n    Req/Sec    36.49k     2.24k   71.28k    94.75%\n  Latency Distribution\n     50%  428.00us\n     75%  462.00us\n     90%  501.00us\n     99%  611.00us\n  4361200 requests in 30.10s, 478.30MB read\nRequests/sec: 144894.28\nTransfer/sec:     15.89MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 40861696,
-        "avg_rss_bytes": 40550829.65034965,
-        "cpu_seconds": 29.979999999999997,
-        "cpu_percent": 99.58160923365111
+        "peak_rss_bytes": 40947712,
+        "avg_rss_bytes": 40673788.468965515,
+        "cpu_seconds": 29.919999999999998,
+        "cpu_percent": 99.38767982257026
       }
     },
     {
       "name": "hono-bun",
       "runtime": "Bun + Hono (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 130061.45,
-        "total_requests": 3908812,
+        "requests_per_sec": 142366.78,
+        "total_requests": 4285221,
         "latency_ms": {
-          "avg": 0.62424,
-          "max": 114.62,
-          "p50": 0.47000000000000003,
-          "p90": 0.548,
-          "p99": 0.94
+          "avg": 0.44817,
+          "max": 4.84,
+          "p50": 0.443,
+          "p90": 0.496,
+          "p99": 0.578
         },
-        "throughput_bytes_per_sec": 14952693.76,
+        "throughput_bytes_per_sec": 16368271.36,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   624.24us    2.98ms 114.62ms   99.66%\n    Req/Sec    32.73k     2.23k   43.81k    85.42%\n  Latency Distribution\n     50%  470.00us\n     75%  505.00us\n     90%  548.00us\n     99%    0.94ms\n  3908812 requests in 30.05s, 428.69MB read\nRequests/sec: 130061.45\nTransfer/sec:     14.26MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   448.17us   51.14us   4.84ms   87.96%\n    Req/Sec    35.83k     1.31k   56.53k    90.68%\n  Latency Distribution\n     50%  443.00us\n     75%  467.00us\n     90%  496.00us\n     99%  578.00us\n  4285221 requests in 30.10s, 469.97MB read\nRequests/sec: 142366.78\nTransfer/sec:     15.61MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 54456320,
-        "avg_rss_bytes": 52952457.84615385,
-        "cpu_seconds": 29.95,
-        "cpu_percent": 99.63390320073341
+        "peak_rss_bytes": 54566912,
+        "avg_rss_bytes": 52745454.46575342,
+        "cpu_seconds": 30.1,
+        "cpu_percent": 99.9845110606044
       }
     },
     {
       "name": "h3-bun",
       "runtime": "Bun + H3 (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 104622.94,
-        "total_requests": 3149071,
+        "requests_per_sec": 127698.56,
+        "total_requests": 3843627,
         "latency_ms": {
-          "avg": 0.61123,
-          "max": 17.38,
-          "p50": 0.5740000000000001,
-          "p90": 0.754,
-          "p99": 0.92
+          "avg": 0.50007,
+          "max": 3.21,
+          "p50": 0.49,
+          "p90": 0.5630000000000001,
+          "p99": 0.686
         },
-        "throughput_bytes_per_sec": 12027166.72,
+        "throughput_bytes_per_sec": 14690549.76,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   611.23us  169.05us  17.38ms   92.61%\n    Req/Sec    26.36k     3.77k   53.17k    54.70%\n  Latency Distribution\n     50%  574.00us\n     75%  706.00us\n     90%  754.00us\n     99%    0.92ms\n  3149071 requests in 30.10s, 345.37MB read\nRequests/sec: 104622.94\nTransfer/sec:     11.47MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   500.07us   69.80us   3.21ms   89.54%\n    Req/Sec    32.16k     2.08k   82.95k    92.42%\n  Latency Distribution\n     50%  490.00us\n     75%  524.00us\n     90%  563.00us\n     99%  686.00us\n  3843627 requests in 30.10s, 421.54MB read\nRequests/sec: 127698.56\nTransfer/sec:     14.01MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 54374400,
-        "avg_rss_bytes": 52593613.874125876,
-        "cpu_seconds": 30.020000000000003,
-        "cpu_percent": 99.7135020329563
+        "peak_rss_bytes": 55128064,
+        "avg_rss_bytes": 53297801.71034483,
+        "cpu_seconds": 29.979999999999997,
+        "cpu_percent": 99.58807243745271
       }
     },
     {
       "name": "node-http-bun",
       "runtime": "Bun + node:http (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 92627.56,
-        "total_requests": 2788085,
+        "requests_per_sec": 126237.03,
+        "total_requests": 3795069,
         "latency_ms": {
-          "avg": 0.69116,
-          "max": 4.3,
-          "p50": 0.73,
-          "p90": 0.844,
-          "p99": 1.16
+          "avg": 0.5069400000000001,
+          "max": 5.84,
+          "p50": 0.484,
+          "p90": 0.582,
+          "p99": 0.726
         },
-        "throughput_bytes_per_sec": 15005122.56,
+        "throughput_bytes_per_sec": 20447232.0,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   691.16us  166.73us   4.30ms   82.93%\n    Req/Sec    23.32k     4.00k   37.13k    60.82%\n  Latency Distribution\n     50%  730.00us\n     75%  778.00us\n     90%  844.00us\n     99%    1.16ms\n  2788085 requests in 30.10s, 430.75MB read\nRequests/sec:  92627.56\nTransfer/sec:     14.31MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   506.94us   93.74us   5.84ms   92.63%\n    Req/Sec    31.79k     2.12k   85.85k    83.17%\n  Latency Distribution\n     50%  484.00us\n     75%  527.00us\n     90%  582.00us\n     99%  726.00us\n  3795069 requests in 30.06s, 586.32MB read\nRequests/sec: 126237.03\nTransfer/sec:     19.50MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 105656320,
-        "avg_rss_bytes": 94867312.78321679,
-        "cpu_seconds": 30.08,
-        "cpu_percent": 99.9106474938716
+        "peak_rss_bytes": 107102208,
+        "avg_rss_bytes": 99182620.05479452,
+        "cpu_seconds": 30.139999999999997,
+        "cpu_percent": 100.24046984958575
       }
     },
     {
       "name": "node-http-scriptc",
       "runtime": "scriptc + node:http (native TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 111193.0,
-        "total_requests": 3340355,
+        "requests_per_sec": 127688.46,
+        "total_requests": 3843332,
         "latency_ms": {
-          "avg": 0.5724400000000001,
-          "max": 3.58,
-          "p50": 0.535,
-          "p90": 0.758,
-          "p99": 0.8260000000000001
+          "avg": 0.49942000000000003,
+          "max": 1.55,
+          "p50": 0.485,
+          "p90": 0.5690000000000001,
+          "p99": 0.644
         },
-        "throughput_bytes_per_sec": 18014535.68,
+        "throughput_bytes_per_sec": 20688404.48,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   572.44us  101.17us   3.58ms   83.39%\n    Req/Sec    27.98k     3.54k   42.15k    76.92%\n  Latency Distribution\n     50%  535.00us\n     75%  576.00us\n     90%  758.00us\n     99%  826.00us\n  3340355 requests in 30.04s, 516.07MB read\nRequests/sec: 111193.00\nTransfer/sec:     17.18MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   499.42us   49.48us   1.55ms   83.11%\n    Req/Sec    32.14k     1.76k   52.22k    76.87%\n  Latency Distribution\n     50%  485.00us\n     75%  524.00us\n     90%  569.00us\n     99%  644.00us\n  3843332 requests in 30.10s, 593.78MB read\nRequests/sec: 127688.46\nTransfer/sec:     19.73MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 4976640,
-        "avg_rss_bytes": 4976640.0,
-        "cpu_seconds": 30.02,
-        "cpu_percent": 99.91240772724649
+        "peak_rss_bytes": 5009408,
+        "avg_rss_bytes": 5009017.904761905,
+        "cpu_seconds": 30.18,
+        "cpu_percent": 100.25217448579843
       }
     },
     {
       "name": "express-bun",
       "runtime": "Bun + Express (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 88982.42,
-        "total_requests": 2678337,
+        "requests_per_sec": 120002.39,
+        "total_requests": 3611984,
         "latency_ms": {
-          "avg": 0.72152,
-          "max": 9.41,
-          "p50": 0.653,
-          "p90": 0.9,
-          "p99": 1.38
+          "avg": 0.53395,
+          "max": 8.55,
+          "p50": 0.516,
+          "p90": 0.5640000000000001,
+          "p99": 0.781
         },
-        "throughput_bytes_per_sec": 14417920.0,
+        "throughput_bytes_per_sec": 19440599.04,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   721.52us  197.67us   9.41ms   91.75%\n    Req/Sec    22.38k     3.58k   28.78k    54.28%\n  Latency Distribution\n     50%  653.00us\n     75%  835.00us\n     90%    0.90ms\n     99%    1.38ms\n  2678337 requests in 30.10s, 413.79MB read\nRequests/sec:  88982.42\nTransfer/sec:     13.75MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   533.95us  103.99us   8.55ms   94.35%\n    Req/Sec    30.20k     1.11k   41.86k    91.93%\n  Latency Distribution\n     50%  516.00us\n     75%  527.00us\n     90%  564.00us\n     99%  781.00us\n  3611984 requests in 30.10s, 558.03MB read\nRequests/sec: 120002.39\nTransfer/sec:     18.54MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 110338048,
-        "avg_rss_bytes": 106147725.42657343,
-        "cpu_seconds": 30.000000000000004,
-        "cpu_percent": 99.6501477226987
+        "peak_rss_bytes": 110534656,
+        "avg_rss_bytes": 108006039.83448276,
+        "cpu_seconds": 29.99,
+        "cpu_percent": 99.62110721628133
       }
     },
     {
       "name": "fastify-bun",
       "runtime": "Bun + Fastify (TypeScript)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 87212.06,
-        "total_requests": 2625037,
+        "requests_per_sec": 117185.47,
+        "total_requests": 3527290,
         "latency_ms": {
-          "avg": 0.73373,
-          "max": 6.92,
-          "p50": 0.674,
-          "p90": 0.91,
-          "p99": 1.37
+          "avg": 0.5449700000000001,
+          "max": 3.81,
+          "p50": 0.534,
+          "p90": 0.558,
+          "p99": 0.812
         },
-        "throughput_bytes_per_sec": 14218690.56,
+        "throughput_bytes_per_sec": 19105054.72,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   733.73us  169.11us   6.92ms   87.92%\n    Req/Sec    21.97k     2.97k   41.46k    67.03%\n  Latency Distribution\n     50%  674.00us\n     75%  795.00us\n     90%    0.91ms\n     99%    1.37ms\n  2625037 requests in 30.10s, 408.06MB read\nRequests/sec:  87212.06\nTransfer/sec:     13.56MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   544.97us   70.78us   3.81ms   94.96%\n    Req/Sec    29.52k     1.54k   73.40k    97.50%\n  Latency Distribution\n     50%  534.00us\n     75%  543.00us\n     90%  558.00us\n     99%  812.00us\n  3527290 requests in 30.10s, 548.31MB read\nRequests/sec: 117185.47\nTransfer/sec:     18.22MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 123031552,
-        "avg_rss_bytes": 110082291.46853147,
-        "cpu_seconds": 29.93,
-        "cpu_percent": 99.41120921569836
+        "peak_rss_bytes": 135737344,
+        "avg_rss_bytes": 115482878.23448277,
+        "cpu_seconds": 29.999999999999996,
+        "cpu_percent": 99.6514787289124
+      }
+    },
+    {
+      "name": "go-net-http",
+      "runtime": "Go + net/http",
+      "server_cpus": [
+        200
+      ],
+      "status": "ok",
+      "metrics": {
+        "tool": "wrk",
+        "requests_per_sec": 114066.4,
+        "total_requests": 3433339,
+        "latency_ms": {
+          "avg": 0.56139,
+          "max": 6.13,
+          "p50": 0.5660000000000001,
+          "p90": 0.98,
+          "p99": 1.14
+        },
+        "throughput_bytes_per_sec": 13117685.76,
+        "errors": 0,
+        "non_2xx": 0,
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   561.39us  313.98us   6.13ms   59.65%\n    Req/Sec    28.71k     1.07k   53.51k    98.09%\n  Latency Distribution\n     50%  566.00us\n     75%  818.00us\n     90%    0.98ms\n     99%    1.14ms\n  3433339 requests in 30.10s, 376.54MB read\nRequests/sec: 114066.40\nTransfer/sec:     12.51MB\n"
+      },
+      "resources": {
+        "peak_rss_bytes": 15556608,
+        "avg_rss_bytes": 15556580.13605442,
+        "cpu_seconds": 30.189999999999998,
+        "cpu_percent": 100.28536568521642
+      }
+    },
+    {
+      "name": "go-net-http-multicore",
+      "runtime": "Go + net/http (multicore)",
+      "server_cpus": [
+        200,
+        201,
+        202,
+        203
+      ],
+      "status": "ok",
+      "metrics": {
+        "tool": "wrk",
+        "requests_per_sec": 421970.95,
+        "total_requests": 12701059,
+        "latency_ms": {
+          "avg": 0.17031000000000002,
+          "max": 7.02,
+          "p50": 0.137,
+          "p90": 0.334,
+          "p99": 0.7010000000000001
+        },
+        "throughput_bytes_per_sec": 48528097.28,
+        "errors": 0,
+        "non_2xx": 0,
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   170.31us  164.55us   7.02ms   90.04%\n    Req/Sec   106.19k     4.00k  157.30k    93.84%\n  Latency Distribution\n     50%  137.00us\n     75%  224.00us\n     90%  334.00us\n     99%  701.00us\n  12701059 requests in 30.10s, 1.36GB read\nRequests/sec: 421970.95\nTransfer/sec:     46.28MB\n"
+      },
+      "resources": {
+        "peak_rss_bytes": 17301504,
+        "avg_rss_bytes": 16809507.06849315,
+        "cpu_seconds": 114.13000000000001,
+        "cpu_percent": 379.11555540188886
+      }
+    },
+    {
+      "name": "go-fasthttp",
+      "runtime": "Go + fasthttp",
+      "server_cpus": [
+        200
+      ],
+      "status": "ok",
+      "metrics": {
+        "tool": "wrk",
+        "requests_per_sec": 167859.99,
+        "total_requests": 5052446,
+        "latency_ms": {
+          "avg": 0.38055,
+          "max": 7.13,
+          "p50": 0.38,
+          "p90": 0.666,
+          "p99": 0.745
+        },
+        "throughput_bytes_per_sec": 22324183.04,
+        "errors": 0,
+        "non_2xx": 0,
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   380.55us  211.09us   7.13ms   59.23%\n    Req/Sec    42.25k     1.68k   75.79k    93.26%\n  Latency Distribution\n     50%  380.00us\n     75%  557.00us\n     90%  666.00us\n     99%  745.00us\n  5052446 requests in 30.10s, 640.85MB read\nRequests/sec: 167859.99\nTransfer/sec:     21.29MB\n"
+      },
+      "resources": {
+        "peak_rss_bytes": 10309632,
+        "avg_rss_bytes": 10309632.0,
+        "cpu_seconds": 30.209999999999997,
+        "cpu_percent": 100.35198066905748
+      }
+    },
+    {
+      "name": "go-fasthttp-multicore",
+      "runtime": "Go + fasthttp (multicore)",
+      "server_cpus": [
+        200,
+        201,
+        202,
+        203
+      ],
+      "status": "ok",
+      "metrics": {
+        "tool": "wrk",
+        "requests_per_sec": 619326.88,
+        "total_requests": 18641393,
+        "latency_ms": {
+          "avg": 0.13597,
+          "max": 12.86,
+          "p50": 0.091,
+          "p90": 0.198,
+          "p99": 1.47
+        },
+        "throughput_bytes_per_sec": 82365644.8,
+        "errors": 0,
+        "non_2xx": 0,
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   135.97us  310.17us  12.86ms   97.93%\n    Req/Sec   155.92k     9.29k  180.39k    67.72%\n  Latency Distribution\n     50%   91.00us\n     75%  139.00us\n     90%  198.00us\n     99%    1.47ms\n  18641393 requests in 30.10s, 2.31GB read\nRequests/sec: 619326.88\nTransfer/sec:     78.55MB\n"
+      },
+      "resources": {
+        "peak_rss_bytes": 11079680,
+        "avg_rss_bytes": 11073772.843537414,
+        "cpu_seconds": 106.82000000000001,
+        "cpu_percent": 354.83455333350287
       }
     },
     {
       "name": "dream",
       "runtime": "OCaml + Dream (lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 81026.24,
-        "total_requests": 2434646,
+        "requests_per_sec": 93255.72,
+        "total_requests": 2804853,
         "latency_ms": {
-          "avg": 0.88,
-          "max": 73.72,
-          "p50": 0.741,
-          "p90": 0.98,
-          "p99": 1.59
+          "avg": 1.51,
+          "max": 212.03,
+          "p50": 0.648,
+          "p90": 0.801,
+          "p99": 9.16
         },
-        "throughput_bytes_per_sec": 6322913.28,
+        "throughput_bytes_per_sec": 7277117.44,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.88ms    2.05ms  73.72ms   99.70%\n    Req/Sec    20.39k     2.00k   52.88k    85.92%\n  Latency Distribution\n     50%  741.00us\n     75%  843.00us\n     90%    0.98ms\n     99%    1.59ms\n  2434646 requests in 30.05s, 181.11MB read\nRequests/sec:  81026.24\nTransfer/sec:      6.03MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.51ms   10.21ms 212.03ms   99.06%\n    Req/Sec    23.57k     2.32k   47.70k    94.22%\n  Latency Distribution\n     50%  648.00us\n     75%  698.00us\n     90%  801.00us\n     99%    9.16ms\n  2804853 requests in 30.08s, 208.64MB read\nRequests/sec:  93255.72\nTransfer/sec:      6.94MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 20545536,
-        "avg_rss_bytes": 20545074.478873238,
-        "cpu_seconds": 29.87,
-        "cpu_percent": 99.39006112398971
+        "peak_rss_bytes": 20791296,
+        "avg_rss_bytes": 20790392.055172414,
+        "cpu_seconds": 29.51,
+        "cpu_percent": 98.09524757353503
       }
     },
     {
       "name": "dream-flambda",
       "runtime": "OCaml + Dream (lwt, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 87622.17,
-        "total_requests": 2637401,
+        "requests_per_sec": 105613.7,
+        "total_requests": 3178889,
         "latency_ms": {
-          "avg": 0.82468,
-          "max": 77.19,
-          "p50": 0.6880000000000001,
-          "p90": 0.89,
-          "p99": 1.41
+          "avg": 0.65535,
+          "max": 56.72,
+          "p50": 0.592,
+          "p90": 0.655,
+          "p99": 1.16
         },
-        "throughput_bytes_per_sec": 6836715.52,
+        "throughput_bytes_per_sec": 8241807.36,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   824.68us    2.20ms  77.19ms   99.73%\n    Req/Sec    22.05k     2.60k   33.39k    59.73%\n  Latency Distribution\n     50%  688.00us\n     75%  795.00us\n     90%    0.89ms\n     99%    1.41ms\n  2637401 requests in 30.10s, 196.19MB read\nRequests/sec:  87622.17\nTransfer/sec:      6.52MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   655.35us    1.39ms  56.72ms   99.81%\n    Req/Sec    26.58k     1.33k   49.21k    96.09%\n  Latency Distribution\n     50%  592.00us\n     75%  615.00us\n     90%  655.00us\n     99%    1.16ms\n  3178889 requests in 30.10s, 236.47MB read\nRequests/sec: 105613.70\nTransfer/sec:      7.86MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 26677248,
-        "avg_rss_bytes": 26675558.04195804,
-        "cpu_seconds": 29.95,
-        "cpu_percent": 99.4833602962961
+        "peak_rss_bytes": 26021888,
+        "avg_rss_bytes": 26020457.20547945,
+        "cpu_seconds": 30.040000000000003,
+        "cpu_percent": 99.78680461166967
       }
     },
     {
       "name": "opium",
       "runtime": "OCaml + Opium (http/af + lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 102323.77,
-        "total_requests": 3079891,
+        "requests_per_sec": 127320.37,
+        "total_requests": 3832239,
         "latency_ms": {
-          "avg": 0.62551,
-          "max": 4.34,
-          "p50": 0.597,
-          "p90": 0.769,
-          "p99": 1.14
+          "avg": 0.50122,
+          "max": 4.64,
+          "p50": 0.47700000000000004,
+          "p90": 0.553,
+          "p99": 0.97
         },
-        "throughput_bytes_per_sec": 7979663.36,
+        "throughput_bytes_per_sec": 9930014.72,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   625.51us  151.49us   4.34ms   88.99%\n    Req/Sec    25.75k     3.66k   34.93k    46.17%\n  Latency Distribution\n     50%  597.00us\n     75%  696.00us\n     90%  769.00us\n     99%    1.14ms\n  3079891 requests in 30.10s, 229.10MB read\nRequests/sec: 102323.77\nTransfer/sec:      7.61MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   501.22us   83.04us   4.64ms   93.51%\n    Req/Sec    32.08k     2.73k  120.66k    99.67%\n  Latency Distribution\n     50%  477.00us\n     75%  506.00us\n     90%  553.00us\n     99%    0.97ms\n  3832239 requests in 30.10s, 285.07MB read\nRequests/sec: 127320.37\nTransfer/sec:      9.47MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 15908864,
-        "avg_rss_bytes": 15908634.853146853,
-        "cpu_seconds": 30.049999999999997,
-        "cpu_percent": 99.81456439985347
+        "peak_rss_bytes": 15433728,
+        "avg_rss_bytes": 15433728.0,
+        "cpu_seconds": 29.999999999999996,
+        "cpu_percent": 99.6536569308969
       }
     },
     {
       "name": "vif",
       "runtime": "OCaml + Vif (httpcats + miou)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 33893.0,
-        "total_requests": 1020178,
+        "requests_per_sec": 102937.4,
+        "total_requests": 3098358,
         "latency_ms": {
-          "avg": 1.88,
-          "max": 19.81,
-          "p50": 1.83,
-          "p90": 2.23,
-          "p99": 3.1
+          "avg": 0.6204700000000001,
+          "max": 6.53,
+          "p50": 0.614,
+          "p90": 0.661,
+          "p99": 0.785
         },
-        "throughput_bytes_per_sec": 2642411.52,
+        "throughput_bytes_per_sec": 8032092.16,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.88ms  327.34us  19.81ms   81.92%\n    Req/Sec     8.54k     0.93k   12.64k    83.68%\n  Latency Distribution\n     50%    1.83ms\n     75%    1.99ms\n     90%    2.23ms\n     99%    3.10ms\n  1020178 requests in 30.10s, 75.89MB read\nRequests/sec:  33893.00\nTransfer/sec:      2.52MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   620.47us   64.12us   6.53ms   94.82%\n    Req/Sec    25.91k     1.03k   47.24k    95.92%\n  Latency Distribution\n     50%  614.00us\n     75%  638.00us\n     90%  661.00us\n     99%  785.00us\n  3098358 requests in 30.10s, 230.48MB read\nRequests/sec: 102937.40\nTransfer/sec:      7.66MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 33042432,
-        "avg_rss_bytes": 33041976.888888888,
-        "cpu_seconds": 30.24,
-        "cpu_percent": 100.44487483927762
+        "peak_rss_bytes": 30822400,
+        "avg_rss_bytes": 30817013.479452055,
+        "cpu_seconds": 30.16,
+        "cpu_percent": 100.18533974609029
       }
     },
     {
       "name": "vif-multicore",
       "runtime": "OCaml + Vif (httpcats + miou, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 317112.48,
-        "total_requests": 9544863,
+        "requests_per_sec": 729045.97,
+        "total_requests": 21944060,
         "latency_ms": {
-          "avg": 0.26373,
-          "max": 7.38,
-          "p50": 0.179,
-          "p90": 0.333,
-          "p99": 2.51
+          "avg": 0.10828,
+          "max": 11.28,
+          "p50": 0.069,
+          "p90": 0.088,
+          "p99": 1.94
         },
-        "throughput_bytes_per_sec": 24735907.84,
+        "throughput_bytes_per_sec": 56864276.48,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   263.73us  397.58us   7.38ms   95.61%\n    Req/Sec    79.81k     6.69k  118.99k    64.89%\n  Latency Distribution\n     50%  179.00us\n     75%  248.00us\n     90%  333.00us\n     99%    2.51ms\n  9544863 requests in 30.10s, 710.01MB read\nRequests/sec: 317112.48\nTransfer/sec:     23.59MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   108.28us  357.16us  11.28ms   97.67%\n    Req/Sec   183.50k     7.94k  196.25k    74.71%\n  Latency Distribution\n     50%   69.00us\n     75%   79.00us\n     90%   88.00us\n     99%    1.94ms\n  21944060 requests in 30.10s, 1.59GB read\nRequests/sec: 729045.97\nTransfer/sec:     54.23MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 107651072,
-        "avg_rss_bytes": 107602403.55555555,
-        "cpu_seconds": 228.01,
-        "cpu_percent": 757.3730996727866
+        "peak_rss_bytes": 107327488,
+        "avg_rss_bytes": 103002908.44444445,
+        "cpu_seconds": 201.32999999999998,
+        "cpu_percent": 668.7631062803547
       }
     },
     {
       "name": "trail",
       "runtime": "OCaml + Trail/Nomad (riot)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 44753.15,
-        "total_requests": 1344564,
+        "requests_per_sec": 49096.59,
+        "total_requests": 1477771,
         "latency_ms": {
-          "avg": 1.46,
-          "max": 12.35,
-          "p50": 1.28,
-          "p90": 2.17,
-          "p99": 4.43
+          "avg": 1.48,
+          "max": 21.12,
+          "p50": 1.21,
+          "p90": 2.07,
+          "p99": 6.81
         },
-        "throughput_bytes_per_sec": 6176112.64,
-        "errors": 4,
+        "throughput_bytes_per_sec": 6773800.96,
+        "errors": 9,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.46ms  766.08us  12.35ms   81.52%\n    Req/Sec    11.26k     1.21k   17.16k    72.25%\n  Latency Distribution\n     50%    1.28ms\n     75%    1.56ms\n     90%    2.17ms\n     99%    4.43ms\n  1344564 requests in 30.04s, 176.95MB read\n  Socket errors: connect 0, read 4, write 0, timeout 0\nRequests/sec:  44753.15\nTransfer/sec:      5.89MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.48ms    1.17ms  21.12ms   91.88%\n    Req/Sec    12.36k     0.90k   17.45k    74.21%\n  Latency Distribution\n     50%    1.21ms\n     75%    1.36ms\n     90%    2.07ms\n     99%    6.81ms\n  1477771 requests in 30.10s, 194.49MB read\n  Socket errors: connect 0, read 9, write 0, timeout 0\nRequests/sec:  49096.59\nTransfer/sec:      6.46MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 18120704,
-        "avg_rss_bytes": 17754804.28169014,
-        "cpu_seconds": 29.990000000000002,
-        "cpu_percent": 99.79972822063804
+        "peak_rss_bytes": 18051072,
+        "avg_rss_bytes": 18037605.698630136,
+        "cpu_seconds": 30.09,
+        "cpu_percent": 99.95385231971056
       }
     },
     {
       "name": "httpcats",
       "runtime": "OCaml + httpcats (miou)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 35319.5,
-        "total_requests": 1060998,
+        "requests_per_sec": 110095.85,
+        "total_requests": 3313807,
         "latency_ms": {
-          "avg": 1.81,
-          "max": 14.09,
-          "p50": 1.7,
-          "p90": 2.38,
-          "p99": 2.63
+          "avg": 0.58051,
+          "max": 6.97,
+          "p50": 0.5720000000000001,
+          "p90": 0.616,
+          "p99": 0.706
         },
-        "throughput_bytes_per_sec": 2757754.88,
+        "throughput_bytes_per_sec": 8587837.44,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.81ms  374.75us  14.09ms   63.67%\n    Req/Sec     8.89k     1.51k   16.95k    49.46%\n  Latency Distribution\n     50%    1.70ms\n     75%    2.09ms\n     90%    2.38ms\n     99%    2.63ms\n  1060998 requests in 30.04s, 78.92MB read\nRequests/sec:  35319.50\nTransfer/sec:      2.63MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   580.51us   71.58us   6.97ms   96.24%\n    Req/Sec    27.71k     1.03k   48.12k    94.34%\n  Latency Distribution\n     50%  572.00us\n     75%  597.00us\n     90%  616.00us\n     99%  706.00us\n  3313807 requests in 30.10s, 246.50MB read\nRequests/sec: 110095.85\nTransfer/sec:      8.19MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 22999040,
-        "avg_rss_bytes": 22999040.0,
-        "cpu_seconds": 30.02,
-        "cpu_percent": 99.91064292350642
+        "peak_rss_bytes": 20361216,
+        "avg_rss_bytes": 20358634.95890411,
+        "cpu_seconds": 30.199999999999996,
+        "cpu_percent": 100.31768592828566
       }
     },
     {
       "name": "httpcats-flambda",
       "runtime": "OCaml + httpcats (miou, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 46774.62,
-        "total_requests": 1406603,
+        "requests_per_sec": 122472.45,
+        "total_requests": 3686330,
         "latency_ms": {
-          "avg": 1.36,
-          "max": 13.67,
-          "p50": 1.37,
-          "p90": 1.51,
-          "p99": 1.77
+          "avg": 0.52109,
+          "max": 4.46,
+          "p50": 0.512,
+          "p90": 0.553,
+          "p99": 0.687
         },
-        "throughput_bytes_per_sec": 3649044.48,
+        "throughput_bytes_per_sec": 9552527.36,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.36ms  149.72us  13.67ms   79.28%\n    Req/Sec    11.78k   519.09    26.00k    93.25%\n  Latency Distribution\n     50%    1.37ms\n     75%    1.45ms\n     90%    1.51ms\n     99%    1.77ms\n  1406603 requests in 30.07s, 104.63MB read\nRequests/sec:  46774.62\nTransfer/sec:      3.48MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   521.09us   46.81us   4.46ms   93.65%\n    Req/Sec    30.82k     1.41k   54.00k    89.60%\n  Latency Distribution\n     50%  512.00us\n     75%  530.00us\n     90%  553.00us\n     99%  687.00us\n  3686330 requests in 30.10s, 274.21MB read\nRequests/sec: 122472.45\nTransfer/sec:      9.11MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 25862144,
-        "avg_rss_bytes": 25856100.251748253,
-        "cpu_seconds": 29.950000000000003,
-        "cpu_percent": 99.57477445111982
+        "peak_rss_bytes": 23187456,
+        "avg_rss_bytes": 23182969.904761903,
+        "cpu_seconds": 30.150000000000002,
+        "cpu_percent": 100.1522360293325
       }
     },
     {
       "name": "httpcats-multicore",
       "runtime": "OCaml + httpcats (miou, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 368651.05,
-        "total_requests": 11096316,
+        "requests_per_sec": 752166.38,
+        "total_requests": 22639935,
         "latency_ms": {
-          "avg": 0.24903999999999998,
-          "max": 8.77,
-          "p50": 0.147,
-          "p90": 0.28700000000000003,
-          "p99": 2.7
+          "avg": 0.07756,
+          "max": 12.71,
+          "p50": 0.067,
+          "p90": 0.084,
+          "p99": 0.302
         },
-        "throughput_bytes_per_sec": 28751953.92,
+        "throughput_bytes_per_sec": 58667827.2,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   249.04us  441.57us   8.77ms   95.36%\n    Req/Sec    92.88k     9.43k  146.70k    62.53%\n  Latency Distribution\n     50%  147.00us\n     75%  203.00us\n     90%  287.00us\n     99%    2.70ms\n  11096316 requests in 30.10s, 825.42MB read\nRequests/sec: 368651.05\nTransfer/sec:     27.42MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    77.56us  225.54us  12.71ms   99.00%\n    Req/Sec   189.29k     6.68k  196.98k    93.76%\n  Latency Distribution\n     50%   67.00us\n     75%   77.00us\n     90%   84.00us\n     99%  302.00us\n  22639935 requests in 30.10s, 1.64GB read\nRequests/sec: 752166.38\nTransfer/sec:     55.95MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 121896960,
-        "avg_rss_bytes": 121843368.27972028,
-        "cpu_seconds": 225.12000000000003,
-        "cpu_percent": 747.7803693041403
+        "peak_rss_bytes": 109072384,
+        "avg_rss_bytes": 108990435.75172414,
+        "cpu_seconds": 185.07,
+        "cpu_percent": 614.7531558122674
       }
     },
     {
       "name": "cohttp-eio",
       "runtime": "OCaml + Cohttp (eio)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 112054.7,
-        "total_requests": 3372845,
+        "requests_per_sec": 133665.38,
+        "total_requests": 4023303,
         "latency_ms": {
-          "avg": 0.56579,
-          "max": 4.28,
-          "p50": 0.533,
-          "p90": 0.722,
-          "p99": 0.89
+          "avg": 0.47554,
+          "max": 8.64,
+          "p50": 0.456,
+          "p90": 0.523,
+          "p99": 0.645
         },
-        "throughput_bytes_per_sec": 11429478.4,
+        "throughput_bytes_per_sec": 13631488.0,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   565.79us  112.11us   4.28ms   81.13%\n    Req/Sec    28.20k     3.84k   51.88k    80.03%\n  Latency Distribution\n     50%  533.00us\n     75%  611.00us\n     90%  722.00us\n     99%    0.89ms\n  3372845 requests in 30.10s, 328.09MB read\nRequests/sec: 112054.70\nTransfer/sec:     10.90MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   475.54us  125.36us   8.64ms   97.29%\n    Req/Sec    33.70k     3.18k  135.98k    97.92%\n  Latency Distribution\n     50%  456.00us\n     75%  494.00us\n     90%  523.00us\n     99%  645.00us\n  4023303 requests in 30.10s, 391.37MB read\nRequests/sec: 133665.38\nTransfer/sec:     13.00MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 14761984,
-        "avg_rss_bytes": 14759807.104895106,
-        "cpu_seconds": 29.939999999999998,
-        "cpu_percent": 99.4479178275238
+        "peak_rss_bytes": 14811136,
+        "avg_rss_bytes": 14811136.0,
+        "cpu_seconds": 30.11,
+        "cpu_percent": 100.01576874332419
       }
     },
     {
       "name": "cohttp-eio-flambda",
       "runtime": "OCaml + Cohttp (eio, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 99829.03,
-        "total_requests": 3004827,
+        "requests_per_sec": 140499.07,
+        "total_requests": 4228914,
         "latency_ms": {
-          "avg": 0.63725,
-          "max": 4.19,
-          "p50": 0.673,
-          "p90": 0.776,
-          "p99": 0.92
+          "avg": 0.45082,
+          "max": 5.72,
+          "p50": 0.435,
+          "p90": 0.494,
+          "p99": 0.579
         },
-        "throughput_bytes_per_sec": 10181672.96,
+        "throughput_bytes_per_sec": 14334033.92,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   637.25us  125.59us   4.19ms   62.94%\n    Req/Sec    25.13k     4.10k   52.84k    76.79%\n  Latency Distribution\n     50%  673.00us\n     75%  698.00us\n     90%  776.00us\n     99%    0.92ms\n  3004827 requests in 30.10s, 292.29MB read\nRequests/sec:  99829.03\nTransfer/sec:      9.71MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   450.82us   50.88us   5.72ms   91.27%\n    Req/Sec    35.35k     1.29k   64.56k    97.42%\n  Latency Distribution\n     50%  435.00us\n     75%  475.00us\n     90%  494.00us\n     99%  579.00us\n  4228914 requests in 30.10s, 411.37MB read\nRequests/sec: 140499.07\nTransfer/sec:     13.67MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 16048128,
-        "avg_rss_bytes": 16047672.888888888,
-        "cpu_seconds": 30.110000000000003,
-        "cpu_percent": 100.0142434496597
+        "peak_rss_bytes": 15962112,
+        "avg_rss_bytes": 15961530.81081081,
+        "cpu_seconds": 30.259999999999998,
+        "cpu_percent": 100.51870618779877
       }
     },
     {
       "name": "cohttp-eio-multicore",
       "runtime": "OCaml + Cohttp (eio, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3
+        200,
+        201,
+        202,
+        203
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 337341.18,
-        "total_requests": 10153792,
+        "requests_per_sec": 491248.12,
+        "total_requests": 14787483,
         "latency_ms": {
-          "avg": 0.30386,
-          "max": 18.66,
-          "p50": 0.159,
-          "p90": 0.517,
-          "p99": 2.77
+          "avg": 0.24355000000000002,
+          "max": 25.2,
+          "p50": 0.121,
+          "p90": 0.179,
+          "p99": 3.49
         },
-        "throughput_bytes_per_sec": 34403778.56,
+        "throughput_bytes_per_sec": 50111447.04,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   303.86us  532.46us  18.66ms   92.37%\n    Req/Sec    84.85k     7.61k  135.55k    72.32%\n  Latency Distribution\n     50%  159.00us\n     75%  205.00us\n     90%  517.00us\n     99%    2.77ms\n  10153792 requests in 30.10s, 0.96GB read\nRequests/sec: 337341.18\nTransfer/sec:     32.81MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   243.55us  696.77us  25.20ms   95.50%\n    Req/Sec   123.65k    14.24k  153.73k    86.69%\n  Latency Distribution\n     50%  121.00us\n     75%  135.00us\n     90%  179.00us\n     99%    3.49ms\n  14787483 requests in 30.10s, 1.40GB read\nRequests/sec: 491248.12\nTransfer/sec:     47.79MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 25907200,
-        "avg_rss_bytes": 25898439.111111112,
-        "cpu_seconds": 109.41,
-        "cpu_percent": 363.39796659542185
+        "peak_rss_bytes": 26075136,
+        "avg_rss_bytes": 26064965.659863945,
+        "cpu_seconds": 116.22,
+        "cpu_percent": 386.0063456921159
       }
     },
     {
       "name": "cohttp-lwt",
       "runtime": "OCaml + Cohttp (lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 82224.29,
-        "total_requests": 2474950,
+        "requests_per_sec": 98970.58,
+        "total_requests": 2977242,
         "latency_ms": {
-          "avg": 0.77631,
-          "max": 4.96,
-          "p50": 0.732,
-          "p90": 1.01,
-          "p99": 1.39
+          "avg": 0.64491,
+          "max": 5.76,
+          "p50": 0.628,
+          "p90": 0.721,
+          "p99": 1.22
         },
-        "throughput_bytes_per_sec": 8388608.0,
+        "throughput_bytes_per_sec": 10097786.88,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   776.31us  184.98us   4.96ms   75.81%\n    Req/Sec    20.71k     3.24k   70.84k    62.86%\n  Latency Distribution\n     50%  732.00us\n     75%    0.86ms\n     90%    1.01ms\n     99%    1.39ms\n  2474950 requests in 30.10s, 240.75MB read\nRequests/sec:  82224.29\nTransfer/sec:      8.00MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   644.91us  115.70us   5.76ms   91.09%\n    Req/Sec    24.93k     1.61k   51.22k    97.58%\n  Latency Distribution\n     50%  628.00us\n     75%  677.00us\n     90%  721.00us\n     99%    1.22ms\n  2977242 requests in 30.08s, 289.61MB read\nRequests/sec:  98970.58\nTransfer/sec:      9.63MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 14999552,
-        "avg_rss_bytes": 14930091.86013986,
-        "cpu_seconds": 29.95,
-        "cpu_percent": 99.48517605854018
+        "peak_rss_bytes": 15048704,
+        "avg_rss_bytes": 15048369.632653061,
+        "cpu_seconds": 30.089999999999996,
+        "cpu_percent": 100.011392676993
       }
     },
     {
       "name": "httpun-eio",
       "runtime": "OCaml + httpun (eio)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 27974.08,
-        "total_requests": 839781,
+        "requests_per_sec": 34974.83,
+        "total_requests": 1049572,
         "latency_ms": {
-          "avg": 2.72,
-          "max": 14.47,
-          "p50": 1.88,
-          "p90": 6.25,
-          "p99": 10.74
+          "avg": 2.18,
+          "max": 12.88,
+          "p50": 1.48,
+          "p90": 4.98,
+          "p99": 8.53
         },
-        "throughput_bytes_per_sec": 2181038.08,
+        "throughput_bytes_per_sec": 2726297.6,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     2.72ms    2.45ms  14.47ms   83.57%\n    Req/Sec     7.04k     3.33k   37.56k    79.30%\n  Latency Distribution\n     50%    1.88ms\n     75%    4.05ms\n     90%    6.25ms\n     99%   10.74ms\n  839781 requests in 30.02s, 62.47MB read\nRequests/sec:  27974.08\nTransfer/sec:      2.08MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     2.18ms    1.98ms  12.88ms   83.35%\n    Req/Sec     8.80k     4.35k   56.00k    87.15%\n  Latency Distribution\n     50%    1.48ms\n     75%    3.33ms\n     90%    4.98ms\n     99%    8.53ms\n  1049572 requests in 30.01s, 78.07MB read\nRequests/sec:  34974.83\nTransfer/sec:      2.60MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 45539328,
-        "avg_rss_bytes": 35205916.44444445,
+        "peak_rss_bytes": 53456896,
+        "avg_rss_bytes": 39015190.951724134,
         "cpu_seconds": 30.060000000000002,
-        "cpu_percent": 100.11590270843766
+        "cpu_percent": 100.15370376017626
       }
     },
     {
       "name": "httpun-eio-multicore",
       "runtime": "OCaml + httpun (eio, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3
+        200,
+        201,
+        202,
+        203
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 90217.92,
-        "total_requests": 2712135,
+        "requests_per_sec": 117473.43,
+        "total_requests": 3525952,
         "latency_ms": {
-          "avg": 1.91,
-          "max": 36.87,
-          "p50": 0.261,
-          "p90": 5.55,
-          "p99": 12.95
+          "avg": 1.64,
+          "max": 29.98,
+          "p50": 0.17,
+          "p90": 4.92,
+          "p99": 11.03
         },
-        "throughput_bytes_per_sec": 7035944.96,
+        "throughput_bytes_per_sec": 9164554.24,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.91ms    2.85ms  36.87ms   86.57%\n    Req/Sec    22.71k    12.18k   98.95k    85.50%\n  Latency Distribution\n     50%  261.00us\n     75%    2.93ms\n     90%    5.55ms\n     99%   12.95ms\n  2712135 requests in 30.06s, 201.75MB read\nRequests/sec:  90217.92\nTransfer/sec:      6.71MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.64ms    2.50ms  29.98ms   86.43%\n    Req/Sec    29.57k    14.89k  162.36k    87.06%\n  Latency Distribution\n     50%  170.00us\n     75%    2.47ms\n     90%    4.92ms\n     99%   11.03ms\n  3525952 requests in 30.01s, 262.28MB read\nRequests/sec: 117473.43\nTransfer/sec:      8.74MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 133173248,
-        "avg_rss_bytes": 95499970.70422535,
-        "cpu_seconds": 84.85000000000001,
-        "cpu_percent": 282.19096896389453
+        "peak_rss_bytes": 167534592,
+        "avg_rss_bytes": 116637980.44444445,
+        "cpu_seconds": 91.25,
+        "cpu_percent": 303.9622748440787
       }
     },
     {
       "name": "httpun-lwt",
       "runtime": "OCaml + httpun (lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 97545.07,
-        "total_requests": 2936105,
+        "requests_per_sec": 126965.56,
+        "total_requests": 3819504,
         "latency_ms": {
-          "avg": 0.71323,
-          "max": 61.17,
-          "p50": 0.668,
-          "p90": 0.786,
-          "p99": 0.99
+          "avg": 0.5781499999999999,
+          "max": 68.72,
+          "p50": 0.485,
+          "p90": 0.552,
+          "p99": 0.673
         },
-        "throughput_bytes_per_sec": 7612661.76,
+        "throughput_bytes_per_sec": 9898557.44,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   713.23us    1.56ms  61.17ms   99.80%\n    Req/Sec    24.55k     3.20k   40.35k    72.46%\n  Latency Distribution\n     50%  668.00us\n     75%  713.00us\n     90%  786.00us\n     99%    0.99ms\n  2936105 requests in 30.10s, 218.41MB read\nRequests/sec:  97545.07\nTransfer/sec:      7.26MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   578.15us    1.87ms  68.72ms   99.78%\n    Req/Sec    31.99k     1.97k   61.45k    98.75%\n  Latency Distribution\n     50%  485.00us\n     75%  522.00us\n     90%  552.00us\n     99%  673.00us\n  3819504 requests in 30.08s, 284.12MB read\nRequests/sec: 126965.56\nTransfer/sec:      9.44MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 11640832,
-        "avg_rss_bytes": 11639608.888888888,
-        "cpu_seconds": 30.09,
-        "cpu_percent": 99.9447028612685
+        "peak_rss_bytes": 11501568,
+        "avg_rss_bytes": 11498781.605442178,
+        "cpu_seconds": 30.030000000000005,
+        "cpu_percent": 99.80740488797689
       }
     },
     {
       "name": "ache-eio",
       "runtime": "OCaml + ache (eio)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 123449.13,
-        "total_requests": 3712649,
+        "requests_per_sec": 169705.25,
+        "total_requests": 5108044,
         "latency_ms": {
-          "avg": 0.51618,
-          "max": 8.66,
-          "p50": 0.482,
-          "p90": 0.643,
-          "p99": 0.767
+          "avg": 0.37634,
+          "max": 9.52,
+          "p50": 0.37,
+          "p90": 0.397,
+          "p99": 0.463
         },
-        "throughput_bytes_per_sec": 9625927.68,
+        "throughput_bytes_per_sec": 23592960.0,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   516.18us  104.08us   8.66ms   80.46%\n    Req/Sec    31.09k     5.07k  121.53k    69.92%\n  Latency Distribution\n     50%  482.00us\n     75%  597.00us\n     90%  643.00us\n     99%  767.00us\n  3712649 requests in 30.07s, 276.17MB read\nRequests/sec: 123449.13\nTransfer/sec:      9.18MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   376.34us   71.12us   9.52ms   97.87%\n    Req/Sec    42.71k     1.27k   57.53k    83.44%\n  Latency Distribution\n     50%  370.00us\n     75%  381.00us\n     90%  397.00us\n     99%  463.00us\n  5108044 requests in 30.10s, 677.13MB read\nRequests/sec: 169705.25\nTransfer/sec:     22.50MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 14032896,
-        "avg_rss_bytes": 14007864.888888888,
-        "cpu_seconds": 30.07,
-        "cpu_percent": 99.96508916929508
+        "peak_rss_bytes": 13352960,
+        "avg_rss_bytes": 13349059.047619049,
+        "cpu_seconds": 30.090000000000003,
+        "cpu_percent": 99.95283204254835
       }
     },
     {
       "name": "ache-eio-flambda",
       "runtime": "OCaml + ache (eio, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 113926.63,
-        "total_requests": 3429089,
+        "requests_per_sec": 174565.98,
+        "total_requests": 5247492,
         "latency_ms": {
-          "avg": 0.55996,
-          "max": 6.28,
-          "p50": 0.603,
-          "p90": 0.664,
-          "p99": 0.79
+          "avg": 0.37088,
+          "max": 12.22,
+          "p50": 0.359,
+          "p90": 0.39,
+          "p99": 0.47200000000000003
         },
-        "throughput_bytes_per_sec": 8881438.72,
+        "throughput_bytes_per_sec": 24264048.64,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   559.96us  108.75us   6.28ms   63.98%\n    Req/Sec    28.67k     4.73k   44.32k    71.80%\n  Latency Distribution\n     50%  603.00us\n     75%  630.00us\n     90%  664.00us\n     99%  790.00us\n  3429089 requests in 30.10s, 255.08MB read\nRequests/sec: 113926.63\nTransfer/sec:      8.47MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   370.88us  205.02us  12.22ms   99.47%\n    Req/Sec    43.94k     1.97k   71.35k    87.92%\n  Latency Distribution\n     50%  359.00us\n     75%  369.00us\n     90%  390.00us\n     99%  472.00us\n  5247492 requests in 30.06s, 695.61MB read\nRequests/sec: 174565.98\nTransfer/sec:     23.14MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 14852096,
-        "avg_rss_bytes": 14849820.444444444,
-        "cpu_seconds": 30.129999999999995,
-        "cpu_percent": 100.08279094751131
+        "peak_rss_bytes": 14237696,
+        "avg_rss_bytes": 14230061.278911564,
+        "cpu_seconds": 30.08,
+        "cpu_percent": 100.04939367379453
       }
     },
     {
       "name": "ache-eio-multicore",
       "runtime": "OCaml + ache (eio, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3
+        200,
+        201,
+        202,
+        203
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 464039.58,
-        "total_requests": 13948995,
+        "requests_per_sec": 690943.14,
+        "total_requests": 20797405,
         "latency_ms": {
-          "avg": 0.26516,
-          "max": 8.76,
-          "p50": 0.115,
-          "p90": 0.378,
-          "p99": 2.82
+          "avg": 0.10283,
+          "max": 13.81,
+          "p50": 0.078,
+          "p90": 0.127,
+          "p99": 0.194
         },
-        "throughput_bytes_per_sec": 36196843.52,
+        "throughput_bytes_per_sec": 96039075.84,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   265.16us  525.72us   8.76ms   92.27%\n    Req/Sec   116.83k    10.02k  148.18k    68.67%\n  Latency Distribution\n     50%  115.00us\n     75%  142.00us\n     90%  378.00us\n     99%    2.82ms\n  13948995 requests in 30.06s, 1.01GB read\nRequests/sec: 464039.58\nTransfer/sec:     34.52MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   102.83us  227.19us  13.81ms   99.28%\n    Req/Sec   174.07k     9.78k  191.04k    63.03%\n  Latency Distribution\n     50%   78.00us\n     75%  111.00us\n     90%  127.00us\n     99%  194.00us\n  20797405 requests in 30.10s, 2.69GB read\nRequests/sec: 690943.14\nTransfer/sec:     91.59MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 22134784,
-        "avg_rss_bytes": 22111382.377622377,
-        "cpu_seconds": 106.35000000000001,
-        "cpu_percent": 353.7345910604178
+        "peak_rss_bytes": 21499904,
+        "avg_rss_bytes": 21491461.224489797,
+        "cpu_seconds": 119.91999999999999,
+        "cpu_percent": 398.33813733057104
       }
     },
     {
       "name": "ache-lwt",
       "runtime": "OCaml + ache (lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 123371.75,
-        "total_requests": 3713436,
+        "requests_per_sec": 149105.63,
+        "total_requests": 4488085,
         "latency_ms": {
-          "avg": 0.51773,
-          "max": 3.78,
-          "p50": 0.484,
-          "p90": 0.628,
-          "p99": 0.91
+          "avg": 0.428,
+          "max": 3.72,
+          "p50": 0.42,
+          "p90": 0.454,
+          "p99": 0.549
         },
-        "throughput_bytes_per_sec": 9625927.68,
+        "throughput_bytes_per_sec": 20730347.52,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   517.73us  107.55us   3.78ms   88.73%\n    Req/Sec    31.08k     2.79k   92.18k    92.42%\n  Latency Distribution\n     50%  484.00us\n     75%  534.00us\n     90%  628.00us\n     99%    0.91ms\n  3713436 requests in 30.10s, 276.23MB read\nRequests/sec: 123371.75\nTransfer/sec:      9.18MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   428.00us   33.53us   3.72ms   92.84%\n    Req/Sec    37.52k     1.21k   63.58k    98.84%\n  Latency Distribution\n     50%  420.00us\n     75%  428.00us\n     90%  454.00us\n     99%  549.00us\n  4488085 requests in 30.10s, 594.94MB read\nRequests/sec: 149105.63\nTransfer/sec:     19.77MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 12402688,
-        "avg_rss_bytes": 12399451.300699301,
-        "cpu_seconds": 29.93,
-        "cpu_percent": 99.41776883828705
+        "peak_rss_bytes": 11505664,
+        "avg_rss_bytes": 11500704.217687074,
+        "cpu_seconds": 30.119999999999997,
+        "cpu_percent": 100.05099924626231
       }
     },
     {
       "name": "ache-lwt-flambda",
       "runtime": "OCaml + ache (lwt, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 118796.49,
-        "total_requests": 3575742,
+        "requests_per_sec": 153551.81,
+        "total_requests": 4621803,
         "latency_ms": {
-          "avg": 0.53791,
-          "max": 3.58,
-          "p50": 0.515,
-          "p90": 0.651,
-          "p99": 0.89
+          "avg": 0.41598,
+          "max": 6.89,
+          "p50": 0.40900000000000003,
+          "p90": 0.441,
+          "p99": 0.538
         },
-        "throughput_bytes_per_sec": 9269411.84,
+        "throughput_bytes_per_sec": 21338521.6,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   537.91us  106.44us   3.58ms   83.88%\n    Req/Sec    29.88k     4.22k   41.49k    41.31%\n  Latency Distribution\n     50%  515.00us\n     75%  615.00us\n     90%  651.00us\n     99%    0.89ms\n  3575742 requests in 30.10s, 265.99MB read\nRequests/sec: 118796.49\nTransfer/sec:      8.84MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   415.98us   52.66us   6.89ms   96.41%\n    Req/Sec    38.64k     1.27k   67.40k    97.34%\n  Latency Distribution\n     50%  409.00us\n     75%  415.00us\n     90%  441.00us\n     99%  538.00us\n  4621803 requests in 30.10s, 612.67MB read\nRequests/sec: 153551.81\nTransfer/sec:     20.35MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 13230080,
-        "avg_rss_bytes": 13194780.444444444,
-        "cpu_seconds": 30.07,
-        "cpu_percent": 99.88176074194338
+        "peak_rss_bytes": 12877824,
+        "avg_rss_bytes": 12877740.408163264,
+        "cpu_seconds": 30.11,
+        "cpu_percent": 100.02021967374158
       }
     },
     {
       "name": "ache-miou",
       "runtime": "OCaml + ache (miou)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 93140.57,
-        "total_requests": 2803516,
+        "requests_per_sec": 136066.23,
+        "total_requests": 4095518,
         "latency_ms": {
-          "avg": 0.68526,
-          "max": 3.66,
-          "p50": 0.725,
-          "p90": 0.8150000000000001,
-          "p99": 0.9
+          "avg": 0.4691,
+          "max": 5.07,
+          "p50": 0.465,
+          "p90": 0.487,
+          "p99": 0.539
         },
-        "throughput_bytes_per_sec": 7266631.68,
+        "throughput_bytes_per_sec": 18916311.04,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   685.26us  106.67us   3.66ms   64.40%\n    Req/Sec    23.44k     3.35k   42.81k    64.14%\n  Latency Distribution\n     50%  725.00us\n     75%  765.00us\n     90%  815.00us\n     99%    0.90ms\n  2803516 requests in 30.10s, 208.54MB read\nRequests/sec:  93140.57\nTransfer/sec:      6.93MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   469.10us   29.78us   5.07ms   95.93%\n    Req/Sec    34.24k     1.06k   54.26k    98.59%\n  Latency Distribution\n     50%  465.00us\n     75%  472.00us\n     90%  487.00us\n     99%  539.00us\n  4095518 requests in 30.10s, 542.90MB read\nRequests/sec: 136066.23\nTransfer/sec:     18.04MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 15241216,
-        "avg_rss_bytes": 15238609.454545455,
-        "cpu_seconds": 29.98,
-        "cpu_percent": 99.58331623297614
+        "peak_rss_bytes": 14700544,
+        "avg_rss_bytes": 14698259.156462586,
+        "cpu_seconds": 30.15,
+        "cpu_percent": 100.15213988662528
       }
     },
     {
       "name": "ache-miou-flambda",
       "runtime": "OCaml + ache (miou, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 116294.73,
-        "total_requests": 3500416,
+        "requests_per_sec": 144733.29,
+        "total_requests": 4356374,
         "latency_ms": {
-          "avg": 0.5490900000000001,
-          "max": 6.0,
-          "p50": 0.532,
-          "p90": 0.593,
-          "p99": 0.745
+          "avg": 0.45010000000000006,
+          "max": 28.46,
+          "p50": 0.438,
+          "p90": 0.456,
+          "p99": 0.514
         },
-        "throughput_bytes_per_sec": 9070182.4,
+        "throughput_bytes_per_sec": 20122173.44,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   549.09us   56.02us   6.00ms   91.10%\n    Req/Sec    29.24k     1.90k   36.37k    92.27%\n  Latency Distribution\n     50%  532.00us\n     75%  553.00us\n     90%  593.00us\n     99%  745.00us\n  3500416 requests in 30.10s, 260.38MB read\nRequests/sec: 116294.73\nTransfer/sec:      8.65MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   450.10us  382.18us  28.46ms   99.79%\n    Req/Sec    36.46k     1.82k   81.66k    97.92%\n  Latency Distribution\n     50%  438.00us\n     75%  444.00us\n     90%  456.00us\n     99%  514.00us\n  4356374 requests in 30.10s, 577.48MB read\nRequests/sec: 144733.29\nTransfer/sec:     19.19MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 15351808,
-        "avg_rss_bytes": 15337371.748251747,
-        "cpu_seconds": 30.01,
-        "cpu_percent": 99.68127623764995
+        "peak_rss_bytes": 15212544,
+        "avg_rss_bytes": 15197581.06122449,
+        "cpu_seconds": 30.110000000000003,
+        "cpu_percent": 100.01892841766346
       }
     },
     {
       "name": "ache-miou-multicore",
       "runtime": "OCaml + ache (miou, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3
+        200,
+        201,
+        202,
+        203
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 456896.86,
-        "total_requests": 13745436,
+        "requests_per_sec": 525545.94,
+        "total_requests": 15790650,
         "latency_ms": {
-          "avg": 0.15733000000000003,
-          "max": 5.71,
-          "p50": 0.133,
-          "p90": 0.17400000000000002,
-          "p99": 1.31
+          "avg": 0.32224,
+          "max": 30.48,
+          "p50": 0.098,
+          "p90": 0.38,
+          "p99": 4.29
         },
-        "throughput_bytes_per_sec": 35641098.24,
+        "throughput_bytes_per_sec": 73054289.92,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   157.33us  219.34us   5.71ms   98.14%\n    Req/Sec   115.10k     6.57k  150.45k    72.75%\n  Latency Distribution\n     50%  133.00us\n     75%  159.00us\n     90%  174.00us\n     99%    1.31ms\n  13745436 requests in 30.08s, 1.00GB read\nRequests/sec: 456896.86\nTransfer/sec:     33.99MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   322.24us    0.90ms  30.48ms   93.27%\n    Req/Sec   132.38k    24.56k  193.65k    78.80%\n  Latency Distribution\n     50%   98.00us\n     75%  136.00us\n     90%  380.00us\n     99%    4.29ms\n  15790650 requests in 30.05s, 2.04GB read\nRequests/sec: 525545.94\nTransfer/sec:     69.67MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 59174912,
-        "avg_rss_bytes": 54908700.44444445,
-        "cpu_seconds": 119.3,
-        "cpu_percent": 396.4775910143096
+        "peak_rss_bytes": 40853504,
+        "avg_rss_bytes": 40836583.28275862,
+        "cpu_seconds": 113.62000000000002,
+        "cpu_percent": 378.08422048493344
       }
     },
     {
       "name": "httpaf",
       "runtime": "OCaml + http/af (lwt)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 107224.32,
-        "total_requests": 3227424,
+        "requests_per_sec": 130310.81,
+        "total_requests": 3911829,
         "latency_ms": {
-          "avg": 0.59556,
-          "max": 3.75,
-          "p50": 0.595,
-          "p90": 0.726,
-          "p99": 0.91
+          "avg": 0.56756,
+          "max": 25.14,
+          "p50": 0.459,
+          "p90": 0.586,
+          "p99": 3.69
         },
-        "throughput_bytes_per_sec": 8367636.48,
+        "throughput_bytes_per_sec": 10160701.44,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   595.56us  115.91us   3.75ms   69.06%\n    Req/Sec    26.99k     3.95k   39.78k    66.31%\n  Latency Distribution\n     50%  595.00us\n     75%  666.00us\n     90%  726.00us\n     99%    0.91ms\n  3227424 requests in 30.10s, 240.08MB read\nRequests/sec: 107224.32\nTransfer/sec:      7.98MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   567.56us  640.69us  25.14ms   96.37%\n    Req/Sec    32.81k     4.32k   71.92k    89.90%\n  Latency Distribution\n     50%  459.00us\n     75%  495.00us\n     90%  586.00us\n     99%    3.69ms\n  3911829 requests in 30.02s, 290.99MB read\nRequests/sec: 130310.81\nTransfer/sec:      9.69MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 11923456,
-        "avg_rss_bytes": 11920952.888888888,
-        "cpu_seconds": 30.06,
-        "cpu_percent": 99.84682661369074
+        "peak_rss_bytes": 11436032,
+        "avg_rss_bytes": 11436032.0,
+        "cpu_seconds": 29.919999999999998,
+        "cpu_percent": 99.65149185847942
       }
     },
     {
       "name": "httpaf-flambda",
       "runtime": "OCaml + http/af (lwt, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 105234.0,
-        "total_requests": 3167517,
+        "requests_per_sec": 151902.17,
+        "total_requests": 4572108,
         "latency_ms": {
-          "avg": 0.6071300000000001,
-          "max": 3.55,
-          "p50": 0.611,
-          "p90": 0.684,
-          "p99": 0.833
+          "avg": 0.42132000000000003,
+          "max": 15.19,
+          "p50": 0.41000000000000003,
+          "p90": 0.448,
+          "p99": 0.556
         },
-        "throughput_bytes_per_sec": 8210350.08,
+        "throughput_bytes_per_sec": 11848908.8,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   607.13us   83.88us   3.55ms   78.33%\n    Req/Sec    26.47k     2.52k   37.21k    87.61%\n  Latency Distribution\n     50%  611.00us\n     75%  634.00us\n     90%  684.00us\n     99%  833.00us\n  3167517 requests in 30.10s, 235.62MB read\nRequests/sec: 105234.00\nTransfer/sec:      7.83MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   421.32us  123.84us  15.19ms   96.94%\n    Req/Sec    38.30k     2.38k   80.38k    98.92%\n  Latency Distribution\n     50%  410.00us\n     75%  422.00us\n     90%  448.00us\n     99%  556.00us\n  4572108 requests in 30.10s, 340.10MB read\nRequests/sec: 151902.17\nTransfer/sec:     11.30MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 13152256,
-        "avg_rss_bytes": 13152256.0,
-        "cpu_seconds": 30.13,
-        "cpu_percent": 100.08063370039926
+        "peak_rss_bytes": 12800000,
+        "avg_rss_bytes": 12783754.378378378,
+        "cpu_seconds": 30.200000000000003,
+        "cpu_percent": 100.31941778353112
       }
     },
     {
       "name": "tiny-httpd",
       "runtime": "OCaml + tiny_httpd (threads)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 68852.24,
-        "total_requests": 2072403,
+        "requests_per_sec": 93980.35,
+        "total_requests": 2828771,
         "latency_ms": {
-          "avg": 0.98,
-          "max": 41.95,
-          "p50": 0.87,
-          "p90": 1.31,
-          "p99": 2.87
+          "avg": 0.7104400000000001,
+          "max": 25.8,
+          "p50": 0.672,
+          "p90": 0.771,
+          "p99": 1.32
         },
-        "throughput_bytes_per_sec": 5368709.12,
+        "throughput_bytes_per_sec": 7329546.24,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.98ms    0.89ms  41.95ms   96.69%\n    Req/Sec    17.31k     1.81k   21.77k    62.68%\n  Latency Distribution\n     50%    0.87ms\n     75%    1.05ms\n     90%    1.31ms\n     99%    2.87ms\n  2072403 requests in 30.10s, 154.16MB read\nRequests/sec:  68852.24\nTransfer/sec:      5.12MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   710.44us  590.48us  25.80ms   98.54%\n    Req/Sec    23.65k   717.63    36.18k    97.67%\n  Latency Distribution\n     50%  672.00us\n     75%  704.00us\n     90%  771.00us\n     99%    1.32ms\n  2828771 requests in 30.10s, 210.42MB read\nRequests/sec:  93980.35\nTransfer/sec:      6.99MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 15314944,
-        "avg_rss_bytes": 15279426.237762237,
-        "cpu_seconds": 29.939999999999998,
-        "cpu_percent": 99.4528316861628
+        "peak_rss_bytes": 15339520,
+        "avg_rss_bytes": 15326761.513513513,
+        "cpu_seconds": 30.230000000000004,
+        "cpu_percent": 100.41889676672035
       }
     },
     {
       "name": "tiny-httpd-flambda",
       "runtime": "OCaml + tiny_httpd (threads, Flambda)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 72955.05,
-        "total_requests": 2195951,
+        "requests_per_sec": 95583.12,
+        "total_requests": 2877012,
         "latency_ms": {
-          "avg": 0.92,
-          "max": 35.96,
-          "p50": 0.809,
-          "p90": 1.26,
-          "p99": 2.81
+          "avg": 0.71327,
+          "max": 26.73,
+          "p50": 0.66,
+          "p90": 0.757,
+          "p99": 1.63
         },
-        "throughput_bytes_per_sec": 5693767.68,
+        "throughput_bytes_per_sec": 7455375.36,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.92ms  742.36us  35.96ms   95.55%\n    Req/Sec    18.38k     1.70k   45.02k    79.27%\n  Latency Distribution\n     50%  809.00us\n     75%    0.97ms\n     90%    1.26ms\n     99%    2.81ms\n  2195951 requests in 30.10s, 163.35MB read\nRequests/sec:  72955.05\nTransfer/sec:      5.43MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   713.27us  709.22us  26.73ms   98.88%\n    Req/Sec    24.05k     0.86k   41.67k    95.34%\n  Latency Distribution\n     50%  660.00us\n     75%  689.00us\n     90%  757.00us\n     99%    1.63ms\n  2877012 requests in 30.10s, 214.01MB read\nRequests/sec:  95583.12\nTransfer/sec:      7.11MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 15908864,
-        "avg_rss_bytes": 15829206.825174825,
-        "cpu_seconds": 29.959999999999997,
-        "cpu_percent": 99.51809985117632
+        "peak_rss_bytes": 15646720,
+        "avg_rss_bytes": 15602249.142857144,
+        "cpu_seconds": 30.11,
+        "cpu_percent": 100.0203497664002
       }
     },
     {
       "name": "tiny-httpd-moonpool",
       "runtime": "OCaml + tiny_httpd (moonpool)",
       "server_cpus": [
-        0
+        200
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 46676.46,
-        "total_requests": 1404919,
+        "requests_per_sec": 58539.75,
+        "total_requests": 1762017,
         "latency_ms": {
-          "avg": 0.021,
-          "max": 13.14,
-          "p50": 0.019,
-          "p90": 0.022,
-          "p99": 0.034
+          "avg": 0.01657,
+          "max": 5.55,
+          "p50": 0.016,
+          "p90": 0.017,
+          "p99": 0.021
         },
-        "throughput_bytes_per_sec": 3638558.72,
+        "throughput_bytes_per_sec": 4561305.6,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    21.00us   56.35us  13.14ms   99.74%\n    Req/Sec    46.95k     6.31k   60.09k    72.09%\n  Latency Distribution\n     50%   19.00us\n     75%   21.00us\n     90%   22.00us\n     99%   34.00us\n  1404919 requests in 30.10s, 104.51MB read\nRequests/sec:  46676.46\nTransfer/sec:      3.47MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    16.57us   16.53us   5.55ms   99.80%\n    Req/Sec    58.84k     2.17k   61.71k    86.05%\n  Latency Distribution\n     50%   16.00us\n     75%   17.00us\n     90%   17.00us\n     99%   21.00us\n  1762017 requests in 30.10s, 131.07MB read\nRequests/sec:  58539.75\nTransfer/sec:      4.35MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 9555968,
-        "avg_rss_bytes": 9366091.188811189,
-        "cpu_seconds": 15.74,
-        "cpu_percent": 52.28278988141229
+        "peak_rss_bytes": 9355264,
+        "avg_rss_bytes": 9262783.56462585,
+        "cpu_seconds": 16.35,
+        "cpu_percent": 54.311571576613595
       }
     },
     {
       "name": "tiny-httpd-moonpool-multicore",
       "runtime": "OCaml + tiny_httpd (moonpool, multicore)",
       "server_cpus": [
-        0,
-        1,
-        2,
-        3
+        200,
+        201,
+        202,
+        203
       ],
       "status": "ok",
       "metrics": {
         "tool": "wrk",
-        "requests_per_sec": 143907.83,
-        "total_requests": 4331539,
+        "requests_per_sec": 168373.35,
+        "total_requests": 5067963,
         "latency_ms": {
-          "avg": 0.02477,
-          "max": 4.53,
-          "p50": 0.024,
-          "p90": 0.03,
-          "p99": 0.04
+          "avg": 0.02122,
+          "max": 4.12,
+          "p50": 0.021,
+          "p90": 0.023,
+          "p99": 0.028
         },
-        "throughput_bytes_per_sec": 11219763.2,
+        "throughput_bytes_per_sec": 13128171.52,
         "errors": 0,
         "non_2xx": 0,
-        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    24.77us   18.36us   4.53ms   99.22%\n    Req/Sec   144.78k    11.52k  164.62k    71.76%\n  Latency Distribution\n     50%   24.00us\n     75%   26.00us\n     90%   30.00us\n     99%   40.00us\n  4331539 requests in 30.10s, 322.21MB read\nRequests/sec: 143907.83\nTransfer/sec:     10.70MB\n"
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    21.22us    6.84us   4.12ms   98.88%\n    Req/Sec   169.26k     2.25k  172.34k    88.37%\n  Latency Distribution\n     50%   21.00us\n     75%   23.00us\n     90%   23.00us\n     99%   28.00us\n  5067963 requests in 30.10s, 376.99MB read\nRequests/sec: 168373.35\nTransfer/sec:     12.52MB\n"
       },
       "resources": {
-        "peak_rss_bytes": 16326656,
-        "avg_rss_bytes": 16236114.34965035,
-        "cpu_seconds": 46.13,
-        "cpu_percent": 153.23075845456103
+        "peak_rss_bytes": 16375808,
+        "avg_rss_bytes": 16343792.326530613,
+        "cpu_seconds": 47.18,
+        "cpu_percent": 156.72239822272195
       }
     }
   ]

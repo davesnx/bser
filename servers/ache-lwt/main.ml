@@ -30,7 +30,7 @@ let () =
   Lwt_main.run
     (Lwt.bind
        (Lwt_io.establish_server_with_client_socket ~backlog:1024
-          ~set_tcp_nodelay:true address handler)
+          ~set_tcp_nodelay:true address (fun addr fd -> handler fd addr))
        (fun _server ->
          Printf.printf "ache-lwt listening on port %d\n%!" port;
          forever))
