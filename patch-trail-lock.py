@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply OCaml 5.5 compatibility fixes to Trail's archived dependencies."""
+"""Apply OCaml 5.5 compatibility and date fixes to Trail's archived dependencies."""
 
 from pathlib import Path
 
@@ -57,6 +57,15 @@ def main():
       \"python3 -c 'from pathlib import Path; p = Path(\\\"nomad/http1.ml\\\"); s = p.read_text(); assert s.count(\\\"Config.t\\\") == 2; p.write_text(\\\"module Nomad_config = Config\\\\n\\\" + s.replace(\\\"Config.t\\\", \\\"Nomad_config.t\\\"))'\")
      (when %{pkg-self:dev} (run dune subst))""",
         "module Nomad_config = Config",
+    )
+
+    replace_once(
+        "nomad.0.0.1.pkg",
+        """     (when %{pkg-self:dev} (run dune subst))""",
+        """     (system
+      \"python3 -c 'from pathlib import Path; p = Path(\\\"nomad/adapter.ml\\\"); s = p.read_text(); old = \\\"match mon with\\\"; assert s.count(old) == 1; p.write_text(s.replace(old, \\\"match mon - 1 with\\\"))'\")
+     (when %{pkg-self:dev} (run dune subst))""",
+        "match mon - 1 with",
     )
 
     replace_once(
