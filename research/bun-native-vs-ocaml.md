@@ -2,7 +2,10 @@
 
 > Historical result: this note explains the `bun-native` static-route benchmark
 > published on 2026-08-26. The active benchmark now uses `bun-fetch-native`,
-> which creates a response for each call to its `fetch` handler.
+> which creates a response for each call to its `fetch` handler. In the run
+> published on 2026-12-07, Bun is faster than some OCaml libraries, but not all:
+> `ache-eio` is faster than every Bun server. See
+> [Current result](#current-result).
 
 ## Question
 
@@ -12,8 +15,9 @@ optimization?
 
 ## Short answer
 
-Bun won because its static route does less work per request. The benchmark
-compares two complete HTTP paths, not an interpreter with machine code.
+Bun is faster than some OCaml libraries, not faster than OCaml in general. It won
+the original benchmark because its static route does less work per request. That
+benchmark compares two complete HTTP paths, not an interpreter with machine code.
 
 OCaml compiles `httpaf-flambda` ahead of time to native machine code. Bun
 transpiles the TypeScript and runs JavaScript with JavaScriptCore, which can
@@ -26,9 +30,38 @@ allocating another response for each request.
 
 A controlled follow-up measured the effect of the static route. Replacing it
 with a `fetch` callback and creating a `Response` for each request reduced Bun
-throughput by 34.3%. Bun still led `httpaf-flambda` by 7.4% in the same run.
+throughput by 34.3%. Bun still led `httpaf-flambda` by 7.4% in the same run, but
+no longer leads it in the current result.
 
-## Measured result
+## Current result
+
+The run published on 2026-12-07 used `wrk` for 30 seconds with 64 connections
+and a 5-second warmup. Each server below used one CPU. `ache` is pinned at
+commit `24c8dfa`.
+
+| Server | Requests/s | Versus `bun-fetch-native` | Average latency | p99 latency | Peak RSS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ache-eio-flambda` | 174,566 | +20.5% | 0.371 ms | 0.472 ms | 14.2 MB |
+| `ache-eio` | 169,705 | +17.1% | 0.376 ms | 0.463 ms | 13.4 MB |
+| `elysia-bun` | 154,563 | +6.7% | 0.416 ms | 0.611 ms | 55.3 MB |
+| `ache-lwt-flambda` | 153,552 | +6.0% | 0.416 ms | 0.538 ms | 12.9 MB |
+| `httpaf-flambda` | 151,902 | +4.8% | 0.421 ms | 0.556 ms | 12.8 MB |
+| `ache-lwt` | 149,106 | +2.9% | 0.428 ms | 0.549 ms | 11.5 MB |
+| `bun-fetch-native` | 144,894 | | 0.482 ms | 0.611 ms | 40.9 MB |
+| `ache-miou-flambda` | 144,733 | -0.1% | 0.450 ms | 0.514 ms | 15.2 MB |
+| `ache-miou` | 136,066 | -6.1% | 0.469 ms | 0.539 ms | 14.7 MB |
+
+`bun-fetch-native` is faster than the one-CPU servers for Cohttp, Opium, httpun,
+httpcats, Vif, Dream, tiny_httpd, and Trail, and faster than `httpaf` without
+Flambda.
+
+This run does not include the `bun-native` static route, so it does not show
+whether `ache` is faster than that route. It is one run, so small differences may
+not be stable.
+
+Source: [`docs/results.json`](../docs/results.json).
+
+## Original result
 
 The published run used `wrk` for 30 seconds with 64 connections and a 5-second
 warmup. Each result below used one server CPU and about 100% of one core. The
@@ -215,16 +248,18 @@ uses `httpaf-flambda` because it keeps CPU allocation equal.
 
 ## What the benchmark shows
 
-- On this machine and workload, Bun's static `Bun.serve` route is faster than
-  every one-core OCaml stack in the published run.
+- Bun is faster than some OCaml libraries, but not all. In the current run,
+  `ache-eio` processed 17.1% more requests per second than `bun-fetch-native`.
+- In the original run, Bun's static `Bun.serve` route was faster than every
+  one-core OCaml stack.
 - Bypassing the static route reduced Bun throughput by 34.3% in the controlled
   follow-up.
-- Without that optimization, Bun led `httpaf-flambda` by 7.4% in their same-run
-  comparison.
+- Without that optimization, Bun led `httpaf-flambda` by 7.4% in the controlled
+  follow-up. In the current run, `httpaf-flambda` leads by 4.8%.
 - Ahead-of-time native compilation does not guarantee the fastest complete
   request path.
 - A native fast path for one case can matter more than the source language.
-- Bun's lead applies to a fixed in-memory response. It does not predict results
+- These results apply to a fixed in-memory response. They do not predict results
   for database access, JSON processing, application routing, streaming, or
   CPU-heavy work.
 
