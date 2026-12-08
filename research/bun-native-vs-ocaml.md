@@ -12,23 +12,19 @@ optimization?
 
 ## Short answer
 
-No. This benchmark does not compare an interpreter with machine code in
-isolation.
+Bun won because its static route does less work per request. The benchmark
+compares two complete HTTP paths, not an interpreter with machine code.
 
 OCaml compiles `httpaf-flambda` ahead of time to native machine code. Bun
 transpiles the TypeScript and runs JavaScript with JavaScriptCore, which can
 interpret bytecode or compile hot code to machine code with a just-in-time
-(JIT) compiler. More importantly, almost no application JavaScript runs for a
-successful request in this test. `bun-native` gives `Bun.serve` one prebuilt
+(JIT) compiler. But almost no application JavaScript runs for a successful
+request in this test. `bun-native` gives `Bun.serve` one prebuilt
 `Response` as an exact static route. Bun can serve that cached response through
 its native HTTP fast path without calling a JavaScript route handler or
 allocating another response for each request.
 
-The result therefore compares two complete HTTP paths, not only two language
-execution models. Bun wins this small fixed-response test because its measured
-path does less work per request.
-
-A controlled follow-up confirms that the static route matters. Replacing it
+A controlled follow-up measured the effect of the static route. Replacing it
 with a `fetch` callback and creating a `Response` for each request reduced Bun
 throughput by 34.3%. Bun still led `httpaf-flambda` by 7.4% in the same run.
 
@@ -48,11 +44,10 @@ Against `httpaf-flambda`, `bun-native` processed 30.1% more requests per second,
 with 23.7% lower average latency and 9.3% lower p99 latency. Bun used about 69%
 more peak memory. Both completed with no errors.
 
-The `node-http-scriptc` row is a useful control. It compiles TypeScript to a
-native executable without a JavaScript engine, but Bun still processed 44.6%
-more requests per second. The APIs and HTTP stacks differ, so this is not a
-compiler-only comparison. It does show that ahead-of-time machine code alone
-does not make an HTTP server faster.
+`node-http-scriptc` compiles TypeScript to a native executable without a
+JavaScript engine, but Bun still processed 44.6% more requests per second. The
+APIs and HTTP stacks differ, so this is not a compiler-only comparison. It does
+show that ahead-of-time machine code alone does not make an HTTP server faster.
 
 Source: `results/2026-08-26T12-39-22Z/results.md` and
 `results/2026-08-26T12-39-22Z/results.json`.
@@ -83,7 +78,7 @@ TypeError: Response body already used. A Response body can only be sent once;
 create a new Response for each request.
 ```
 
-This attempt is invalid benchmark data. The valid follow-up creates a new
+These numbers are not valid benchmark data. The follow-up below creates a new
 `Response` for each request.
 
 ### Controlled result
@@ -117,9 +112,9 @@ python3 bench.py --servers bun-fetch-native,httpaf-flambda \
 ```
 
 The original published run used load CPUs 10 through 13. This controlled run
-used load CPUs 1 through 4. Do not compare their absolute request rates. The
-static and fetch variants in the controlled experiment used the same CPU set,
-so their relative result is the useful measurement.
+used load CPUs 1 through 4. Do not compare their absolute request rates. Compare
+the static and fetch variants only within the controlled run, where both used
+the same CPU set.
 
 ## Why Bun has the shorter path
 
@@ -140,11 +135,10 @@ Bun.serve({
 });
 ```
 
-Bun 1.4.0 documents this exact form as a static response. Bun caches the
-response for the server's lifetime and optimizes it for zero-allocation
-dispatch. Its router builds on uWebSockets' tree-based router. This means that
-the successful request does not enter the fallback `fetch` function and does
-not call an application route function.
+Bun 1.4.0 documents this form as a static response. Bun caches the response for
+the server's lifetime and optimizes it for zero-allocation dispatch. Its router
+builds on uWebSockets' tree-based router. A successful request calls neither the
+fallback `fetch` function nor an application route function.
 
 Source: [`servers/bun-native/src/index.ts` at the measured revision](https://github.com/davesnx/bser/blob/c5f15af/servers/bun-native/src/index.ts) and
 [Bun 1.4.0 routing documentation](https://github.com/oven-sh/bun/blob/bun-v1.4.0/docs/runtime/http/routing.mdx#static-responses).
@@ -162,7 +156,7 @@ let request_handler (_ : Unix.sockaddr) reqd =
 
 The body and headers are shared, but `Response.create` remains in the per-request
 handler. Flambda can inline and simplify OCaml code across modules, but it does
-not remove the work required by the selected HTTP and scheduling APIs.
+not remove the work that `http/af` and Lwt require.
 
 Source: [`servers/httpaf-flambda/main.ml`](../servers/httpaf-flambda/main.ml) and
 the [OCaml 5.5 Flambda manual](https://ocaml.org/manual/5.5/flambda.html).
@@ -173,10 +167,10 @@ Bun uses JavaScriptCore. JavaScriptCore first produces bytecode, then executes
 that bytecode with an interpreter or a JIT compiler. The JIT can turn hot code
 into architecture-specific machine code at runtime.
 
-In the original static-route benchmark, that distinction is less important
-than it first appears. The TypeScript setup code runs at startup, while Bun's
-native server, router, HTTP parser, and cached-response path do most of the
-repeated request work. The fetch experiment adds a JavaScript callback and
+That distinction matters less than it seems in the original static-route
+benchmark. The TypeScript setup code runs at startup, while Bun's native server,
+router, HTTP parser, and cached-response path do most of the repeated request
+work. The fetch experiment adds a JavaScript callback and
 per-request response creation, but Bun's native HTTP stack still handles the
 network and protocol work.
 
@@ -195,9 +189,8 @@ bytecode interpreter from the OCaml path, but request speed still depends on:
 - buffer management and system calls
 - special handling for known routes and known responses
 
-For a 13-byte constant body, these costs dominate the small amount of business
-logic. Bun has a special case for exactly this workload. `http/af` exposes a
-general request API.
+For a 13-byte constant body, these costs outweigh the application code. Bun has
+a special case for this workload. `http/af` exposes a general request API.
 
 Source: [OCaml 5.5 native-code compilation](https://ocaml.org/manual/5.5/native.html).
 
@@ -205,9 +198,9 @@ Source: [OCaml 5.5 native-code compilation](https://ocaml.org/manual/5.5/native.
 
 The same run measured plain `httpaf` at 125,788 requests/s and
 `httpaf-flambda` at 130,931 requests/s. Flambda improved throughput by 4.1%.
-That gain is useful, but it is much smaller than Bun's 30.1% lead over the
-Flambda build. This supports the view that the HTTP path and static-response
-optimization matter more here than the final OCaml compiler pass.
+That gain is much smaller than Bun's 30.1% lead over the Flambda build, which
+suggests that the HTTP path and static-response optimization matter more here
+than Flambda.
 
 One run cannot establish a stable Flambda effect. Repeat the benchmark several
 times and compare medians before treating 4.1% as a general result.
@@ -216,8 +209,8 @@ times and compare medians before treating 4.1% as a general result.
 
 The fastest OCaml result in the full table was `cohttp-eio-multicore` at 401,569
 requests/s. It used four server CPUs and about 369% CPU, so it is not a direct
-comparison with the one-CPU Bun result. It shows that OCaml can exceed Bun's
-total throughput when the server receives more cores. The one-core comparison
+comparison with the one-CPU Bun result. It shows that OCaml on four cores can
+exceed the total throughput of Bun on one. The one-core comparison
 uses `httpaf-flambda` because it keeps CPU allocation equal.
 
 ## What the benchmark shows
@@ -230,7 +223,7 @@ uses `httpaf-flambda` because it keeps CPU allocation equal.
   comparison.
 - Ahead-of-time native compilation does not guarantee the fastest complete
   request path.
-- A specialized native fast path can matter more than the source language.
+- A native fast path for one case can matter more than the source language.
 - Bun's lead applies to a fixed in-memory response. It does not predict results
   for database access, JSON processing, application routing, streaming, or
   CPU-heavy work.

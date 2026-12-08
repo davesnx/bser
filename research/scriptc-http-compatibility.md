@@ -12,12 +12,13 @@ This note records the decision for `scriptc` 0.0.35, checked on 2026-08-26.
 Use `node:http` and name the benchmark `node-http-scriptc`.
 
 The benchmark uses the same request and response logic as `node-http-bun`. It
-explicitly narrows `$PORT` from `string | undefined` before calling `Number`
-because `scriptc` 0.0.35 rejects `Number(string | number)` with `SC2020`. It
-builds with `--backend llvm`, `--optimization release`, and without `--dynamic`.
-A compiler coverage gap therefore fails the build instead of changing the
-measured runtime, and clang optimizes the server at the release default of
-`-O2`.
+narrows `$PORT` from `string | undefined` before calling `Number` because
+`scriptc` 0.0.35 rejects `Number(string | number)` with `SC2020`.
+
+It builds with `--backend llvm` and `--optimization release`, and without
+`--dynamic`. If the compiler does not support some code, the build fails instead
+of changing the measured runtime. Clang optimizes the server at the release
+default of `-O2`.
 
 Do not use Express, Fastify, or another npm framework for this case. npm package
 code normally needs `--dynamic`, which embeds QuickJS and would measure a
@@ -26,10 +27,10 @@ different execution model.
 ## Evidence
 
 - Static builds contain the native runtime but no Node or JavaScript engine.
-  `--dynamic` explicitly embeds QuickJS for npm packages and `any`-typed code.
+  `--dynamic` embeds QuickJS for npm packages and `any`-typed code.
   [scriptc README, lines 3-7](https://github.com/vercel-labs/scriptc/blob/v0.0.35/README.md#L3-L7)
-- The compiler documents `node:http` as supported native Node API surface and
-  gives `createServer` as its server example.
+- The documentation lists `node:http` as a supported native Node API and uses
+  `createServer` in its server example.
   [scriptc introduction, lines 48-76](https://github.com/vercel-labs/scriptc/blob/v0.0.35/docs/src/app/introduction/page.mdx#L48-L76)
 - The shipped static declarations cover every operation used here:
   `request.method`, `request.url`, `writeHead`, `end`, and `createServer`.
@@ -51,8 +52,8 @@ different execution model.
   clang 15 or newer when it pins the LLVM backend.
   [LLVM 15 opaque pointers](https://releases.llvm.org/15.0.0/docs/OpaquePointers.html)
 
-## Compatibility boundary
+## Scope
 
 This decision covers the benchmark's plain HTTP/1.1 contract on native Linux.
 It does not claim full Node HTTP compatibility. `scriptc` is experimental, so
-the pinned version and the contract check in `bench.py` remain necessary.
+keep the pinned version and the contract check in `bench.py`.

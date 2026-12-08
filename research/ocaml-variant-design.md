@@ -5,8 +5,8 @@
 The benchmark needs two independent OCaml comparisons: compiler output with
 Flambda enabled, and servers that process work on several cores. Flambda changes
 the compiler ABI, while multicore changes process affinity and runtime setup.
-The existing harness gave every server one CPU and did not record per-result
-affinity.
+The existing harness gave every server one CPU and did not record which CPUs
+each result used.
 
 ## Usage
 
@@ -21,7 +21,7 @@ exact `server_cpus` list in its result and sets `BSER_CPU_COUNT` for the server.
 The report hides results with more than one server CPU until the reader enables
 **show multicore**.
 
-## Shape
+## Design
 
 - `servers.json` stays flat. Missing `cpu_count` means one CPU.
 - `resolve_cpu_sets` reserves one stable server pool sized for the largest
@@ -34,23 +34,24 @@ The report hides results with more than one server CPU until the reader enables
 - Old result files remain readable. The report falls back to
   `config.server_cpu` when a row has no `server_cpus` field.
 
-## Synthesis decision
+## Why this design
 
-The minimal result-driven design was the base: CPU-list length is the single
-source of truth for report filtering. The global reservation policy was adapted
-to keep load placement equal across all rows. Explicit `flambda` and
-`multicore` booleans, nested project schemas, and a new configuration module
-were rejected because the lock dependency and measured CPU list already encode
-those facts.
+The report uses only the length of a row's CPU list to decide whether the row is
+multicore. All rows reserve the same server pool, so the load generator runs on
+the same CPUs for every row.
 
-## Tradeoffs accepted
+We rejected explicit `flambda` and `multicore` booleans, nested project schemas,
+and a new configuration module. The lock dependency and measured CPU list
+already record those facts.
 
-- We accept duplicate projects and locks for ABI-safe compiler comparisons.
-- We accept explicit per-entry CPU counts for stable, reproducible scaling
-  points.
-- We accept longer lock and build times instead of sharing incompatible OCaml
-  artifacts.
-- We do not add Flambda-plus-multicore combinations in this matrix.
+## Tradeoffs
+
+- Projects and locks are duplicated so that each compiler comparison is ABI-safe.
+- Each multicore entry sets its own CPU count, which keeps scaling points stable
+  and reproducible.
+- Locking and building take longer because variants cannot share incompatible
+  OCaml artifacts.
+- No entry combines Flambda with multicore.
 
 ## Sources
 
