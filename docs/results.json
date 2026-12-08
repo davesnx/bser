@@ -157,7 +157,8 @@
         "name": "eio_main",
         "versions": [
           "1.5",
-          "1.6"
+          "1.6",
+          "1.7"
         ]
       },
       {
@@ -252,6 +253,12 @@
       },
       {
         "name": "tiny_httpd",
+        "versions": [
+          "0.21"
+        ]
+      },
+      {
+        "name": "tiny_httpd_eio",
         "versions": [
           "0.21"
         ]
@@ -1501,6 +1508,36 @@
         "avg_rss_bytes": 15602249.142857144,
         "cpu_seconds": 30.11,
         "cpu_percent": 100.0203497664002
+      }
+    },
+    {
+      "name": "tiny-httpd-eio",
+      "runtime": "OCaml + tiny_httpd (eio)",
+      "server_cpus": [
+        200
+      ],
+      "status": "ok",
+      "metrics": {
+        "tool": "wrk",
+        "requests_per_sec": 148788.81,
+        "total_requests": 4478440,
+        "latency_ms": {
+          "avg": 0.42547,
+          "max": 5.6,
+          "p50": 0.421,
+          "p90": 0.449,
+          "p99": 0.522
+        },
+        "throughput_bytes_per_sec": 11607736.32,
+        "errors": 0,
+        "non_2xx": 0,
+        "raw": "Running 30s test @ http://127.0.0.1:8080/\n  4 threads and 64 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   425.47us   48.64us   5.60ms   96.79%\n    Req/Sec    37.45k     1.47k   62.82k    91.26%\n  Latency Distribution\n     50%  421.00us\n     75%  432.00us\n     90%  449.00us\n     99%  522.00us\n  4478440 requests in 30.10s, 333.14MB read\nRequests/sec: 148788.81\nTransfer/sec:     11.07MB\n"
+      },
+      "resources": {
+        "peak_rss_bytes": 18935808,
+        "avg_rss_bytes": 18935808.0,
+        "cpu_seconds": 30.240000000000002,
+        "cpu_percent": 100.45299763271687
       }
     },
     {
