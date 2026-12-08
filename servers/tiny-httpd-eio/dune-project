@@ -1,0 +1,17 @@
+(lang dune 3.24)
+
+(name bench_tiny_httpd_eio)
+
+(package
+ (name bench_tiny_httpd_eio)
+ (allow_empty)
+ (synopsis "Hello-world benchmark server: tiny_httpd on Eio")
+ (depends
+  (ocaml
+   (= 5.5.0))
+  (eio_main
+   (>= 1.1))
+  (tiny_httpd
+   (= 0.21))
+  (tiny_httpd_eio
+   (= 0.21))))

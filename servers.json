@@ -301,6 +301,13 @@
       "run": "_build/default/main.exe"
     },
     {
+      "name": "tiny-httpd-eio",
+      "runtime": "OCaml + tiny_httpd (eio)",
+      "cwd": "servers/tiny-httpd-eio",
+      "build": "[ -d dune.lock ] || dune pkg lock && dune build ./main.exe",
+      "run": "_build/default/main.exe"
+    },
+    {
       "name": "tiny-httpd-moonpool",
       "runtime": "OCaml + tiny_httpd (moonpool)",
       "cwd": "servers/tiny-httpd-moonpool",

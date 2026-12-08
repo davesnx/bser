@@ -1,0 +1,3 @@
+(executable
+ (name main)
+ (libraries eio_main tiny_httpd tiny_httpd_eio))

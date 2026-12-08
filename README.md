@@ -46,6 +46,7 @@ One project to compare minimal "Hello, World!" HTTP servers across runtimes:
 | `httpaf-flambda` | http/af built with Flambda enabled |
 | `tiny-httpd` | OCaml [tiny_httpd](https://github.com/c-cube/tiny-httpd) with system threads |
 | `tiny-httpd-flambda` | tiny_httpd built with Flambda enabled |
+| `tiny-httpd-eio` | tiny_httpd on Eio |
 | `tiny-httpd-moonpool` | tiny_httpd with a one-thread [Moonpool](https://github.com/c-cube/moonpool) work-stealing pool |
 | `tiny-httpd-moonpool-multicore` | tiny_httpd with a four-thread Moonpool work-stealing pool |
 
